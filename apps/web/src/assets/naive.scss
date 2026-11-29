@@ -62,16 +62,19 @@ html[theme-mode='dark'] .n-base-selection {
 .n-button,
 .n-dropdown-option-body,
 .n-menu-item-content {
-  cursor: default;
+  cursor: default !important;
 }
 .n-tabs .n-tabs-tab {
-  cursor: default;
+  cursor: default !important;
 }
-.n-base-selection .n-base-selection-label {
-  cursor: default;
+.n-base-selection {
+  .n-base-selection-label,
+  .n-base-selection-input {
+    cursor: default !important;
+  }
 }
 .n-base-select-menu .n-base-select-option {
-  cursor: default;
+  cursor: default !important;
 }
 .n-scrollbar,
 .n-scrollbar-rail {

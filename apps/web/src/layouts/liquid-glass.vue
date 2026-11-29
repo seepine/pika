@@ -80,7 +80,8 @@ const wallpaperStyle = computed(() => {
     backgroundColor: backgroundUrl ? undefined : solidBackgrounds[mode],
     '--glass-surface': `rgba(${style.sidebarBgColor} / ${style.sidebarBgTransparency})`,
     '--wallpaper-url': backgroundUrl ? `url(${backgroundUrl})` : 'none',
-    '--wallpaper-blur': `${style.mainBgBlur}px`,
+    '--wallpaper-filter-tone': `saturate(1.15)${themeStore.isDark ? ' brightness(1.2)' : ''}`,
+    '--wallpaper-filter-blur': `blur(${style.mainBgBlur}px)`,
   }
 })
 
@@ -117,7 +118,7 @@ watch(
     background-image: var(--wallpaper-url);
     background-position: center;
     background-size: cover;
-    filter: blur(var(--wallpaper-blur)) saturate(1.15);
+    filter: var(--wallpaper-filter-blur) var(--wallpaper-filter-tone);
   }
 
   .glass-card {
@@ -129,11 +130,6 @@ watch(
 
   html[theme-mode='dark'] & {
     --glass-border: rgb(255 255 255 / 3%);
-
-    // 暗色壁纸本身偏黑，略微提亮以保留玻璃后的层次
-    &::before {
-      filter: blur(var(--wallpaper-blur)) saturate(1.15) brightness(1.2);
-    }
   }
 }
 </style>

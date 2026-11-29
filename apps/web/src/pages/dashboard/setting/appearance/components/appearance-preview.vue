@@ -31,9 +31,10 @@ const wallpaperStyle = (mode: 'light' | 'dark') => {
   if (!url) {
     return { backgroundColor: solidBackgrounds[mode] }
   }
+  const filterTone = `saturate(1.15)${mode === 'dark' ? ' brightness(1.2)' : ''}`
   return {
     backgroundImage: `url(${url})`,
-    filter: `blur(${style.mainBgBlur}px) saturate(1.15)`,
+    filter: `blur(${style.mainBgBlur}px) ${filterTone}`,
   }
 }
 

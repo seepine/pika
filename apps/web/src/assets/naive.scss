@@ -54,10 +54,6 @@ html[theme-mode='dark'] .n-base-selection {
   white-space: break-spaces;
 }
 
-.n-card.n-modal {
-  width: auto;
-}
-
 // 消除 cursor pointer
 .n-button,
 .n-dropdown-option-body,
@@ -80,12 +76,6 @@ html[theme-mode='dark'] .n-base-selection {
 .n-scrollbar-rail {
   .n-scrollbar-rail__scrollbar {
     cursor: default !important;
-  }
-}
-// 特殊场景保留 pointer
-.n-input__suffix {
-  .n-button {
-    cursor: pointer;
   }
 }
 

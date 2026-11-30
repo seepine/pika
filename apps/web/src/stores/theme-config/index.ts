@@ -44,6 +44,10 @@ const sizeConfig: ConfigProviderProps = {
     Dropdown: {
       borderRadius: '6px',
     },
+    Scrollbar: {
+      railInsetVerticalRight: '2px 0px 2px auto',
+      railInsetHorizontalBottom: 'auto 2px 0px 2px',
+    },
     Form: {
       feedbackFontSizeMedium: '12px',
       labelFontSizeLeftMedium: '13px',

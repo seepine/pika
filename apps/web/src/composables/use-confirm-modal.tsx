@@ -67,9 +67,8 @@ export const useConfirmModal = () => {
       onNegativeClick: () => {
         opts.onCancel?.()
       },
-      onClose: () => {
+      onBeforeLeave: () => {
         opts.onClose?.()
-        inst.destroy()
       },
     })
     return inst

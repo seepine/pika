@@ -30,7 +30,7 @@
     "dayjs": "^1.11.23",
     "drizzle-orm": "^1.0.0-rc.4",
     "elysia": "^2.0.0-rc.4",
-    "es-toolkit": "^1.51.0",
+    "es-toolkit": "^1.52.0",
     "exact-mirror": "^1.2.7",
     "zod": "^4.4.3"
   },

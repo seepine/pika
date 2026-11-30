@@ -20,7 +20,7 @@
     "vue": "^3.5.41"
   },
   "dependencies": {
-    "es-toolkit": "^1.51.0"
+    "es-toolkit": "^1.52.0"
   },
   "devDependencies": {
     "@seepine/vue-tsc": "^0.1.0",

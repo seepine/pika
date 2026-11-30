@@ -94,9 +94,6 @@ export const useSelectModal = () => {
       onNegativeClick: () => {
         opts.onCancel?.()
       },
-      onClose: () => {
-        inst.destroy()
-      },
     })
   }
 

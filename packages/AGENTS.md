@@ -28,12 +28,12 @@ packages/
 - 每个包必须有独立的 `package.json`（含 `name`、`exports` 字段）和 `tsconfig.json`
 - 通过 `"workspace:*"` 在 `apps/*/package.json` 中声明依赖，**不要**手写相对路径导入
 - 包内的 `src/index.ts` 作为统一导出入口
-- 每个包应提供 `check`（tsc + prettier）和 `lint`（prettier --write）脚本，并在根 `package.json` 中注册 `check:<pkg>` / `lint:<pkg>`
+- 每个包必须提供 `check`（tsc + prettier）和 `lint`（prettier --write）脚本
 
 ### 新增包步骤
 
 1. 在 `packages/` 下创建目录，命名遵循上述规范
-2. 创建 `package.json`、`tsconfig.json`、`src/index.ts`
+2. 创建 `package.json`、`tsconfig.json`、`src/index.ts`，并提供 `check` / `lint` 脚本
 3. 在需要使用的 `apps/*/package.json` 中通过 `"workspace:*"` 添加依赖
-4. 在根 `package.json` 的 `workspaces`（已含 `packages/*`）、`check` / `lint` 脚本中注册
+4. 在根 `.lintstagedrc.js` 添加该包的 `check` 映射，有测试用例时在根 `package.json` 添加 `test:<pkg>` 脚本
 5. 更新根 `AGENTS.md` 与 `packages/AGENTS.md` 的项目结构说明

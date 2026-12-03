@@ -48,6 +48,15 @@ const sizeConfig: ConfigProviderProps = {
       railInsetVerticalRight: '2px 0px 2px auto',
       railInsetHorizontalBottom: 'auto 2px 0px 2px',
     },
+    Tag: {
+      fontSizeTiny: '11px',
+    },
+    Tabs: {
+      tabGapSmallLine: '6px',
+      tabGapMediumLine: '8px',
+      tabPaddingSmallLine: '4px 6px',
+      tabPaddingMediumLine: '6px 8px',
+    },
     Form: {
       feedbackFontSizeMedium: '12px',
       labelFontSizeLeftMedium: '13px',

@@ -10,6 +10,7 @@
   />
   <NAvatar
     v-else
+    class="w-avatar-text"
     :size="merged.size"
     :round="merged.round"
     :color="bgColor"
@@ -93,3 +94,17 @@ const fontSizePx = computed(() => {
   return 16
 })
 </script>
+
+<style lang="scss" scoped>
+/* 居中改用 flex，避免拖拽库清空后代 transform 后文字跑偏 */
+.w-avatar-text {
+  align-items: center;
+  justify-content: center;
+
+  /* 不写死类名前缀，兼容 n-config-provider 的 cls-prefix */
+  :deep([class*='avatar__text']) {
+    position: static;
+    transform: none !important;
+  }
+}
+</style>

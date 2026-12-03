@@ -40,7 +40,7 @@ export const wallpaperImages: Record<'light' | 'dark', string> = {
 
 /** 纯色背景（无壁纸时使用） */
 export const solidBackgrounds: Record<'light' | 'dark', string> = {
-  light: 'rgb(248, 248, 250)',
+  light: 'rgb(250, 250, 250)',
   dark: 'rgb(14, 14, 20)',
 }
 

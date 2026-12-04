@@ -97,7 +97,7 @@ export const useInputModal = () => {
       preset: 'card',
       autoFocus: false,
       transformOrigin: 'center',
-      style: { width: '420px' },
+      class: 'w-[94vw] xs:w-[420px]',
       bordered: false,
       content: renderContent,
     })

@@ -56,15 +56,11 @@ const buildCell = <T extends object>(config: {
       const editing = editMode.value === config.mode
       return (
         <div class="flex flex-row gap-2 pl-2">
-          <NpButton props={{ size: 'small' }} onClick={() => switchEditMode(config.mode)}>
+          <NpButton size="small" onClick={() => switchEditMode(config.mode)}>
             {editing ? t('cancel') : t('edit')}
           </NpButton>
           {editing ? (
-            <NpButton
-              props={{ size: 'small' }}
-              type="primary"
-              onClick={() => formRef.value?.submit()}
-            >
+            <NpButton size="small" type="primary" onClick={() => formRef.value?.submit()}>
               {t('save')}
             </NpButton>
           ) : undefined}

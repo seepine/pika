@@ -21,11 +21,12 @@ type MultiFactorVerifyResult =
   { ok: true; data: unknown } | { ok: false; reason: 'cancelled' | 'unavailable' }
 
 /** 剔除下载文件里的说明行（以 `#` 开头），服务端只接受纯恢复码 */
-const stripFileHeader = (value: string) =>
-  value
+const stripFileHeader = (value: string) => {
+  return value
     .split(/\r?\n/)
     .filter((line) => !line.trim().startsWith('#'))
     .join('\n')
+}
 
 /** 按验证方式归一化输入：恢复码剔除文件说明行，动态码去掉多余字符 */
 const normalizeValue = (type: MultiFactorType, value: string): string =>
@@ -137,7 +138,7 @@ export const verifyMultiFactor = (opts: Opts): Promise<MultiFactorVerifyResult> 
     )
 
   const valueRule: Rule = {
-    trigger: ['input', 'blur'],
+    trigger: 'input',
     // 必须用 async：naive-ui 同步抛错的 validator 会中断校验流程，导致提交无响应
     validator: async (value: string) => {
       if (!value?.trim()) {
@@ -194,11 +195,12 @@ export const verifyMultiFactor = (opts: Opts): Promise<MultiFactorVerifyResult> 
       },
       footer: {
         align: 'right',
-        submitBtn: { text: t('confirm') },
+        submitBtn: { text: t('confirm'), size: 'small' },
         resetBtn: false,
         suffixRender: () => (
           <NpButton
-            props={{ quaternary: true, disabled: submitting.value }}
+            props={{ disabled: submitting.value }}
+            size="small"
             click={() => finish({ ok: false, reason: 'cancelled' })}
           >
             {t('cancel')}
@@ -219,8 +221,8 @@ export const verifyMultiFactor = (opts: Opts): Promise<MultiFactorVerifyResult> 
       },
       maskClosable: false,
       transformOrigin: 'center',
-      style: { width: 'auto' },
-      contentClass: 'md:w-[420px] xs:w-[420px] w-[94vw] pb-0!',
+      class: 'w-[94vw] xs:w-[420px]',
+      contentClass: 'pb-0!',
       bordered: false,
       content: () => <NpForm ref={formRef} modelValue={model} option={option} />,
       onClose: () => {

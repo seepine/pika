@@ -71,6 +71,11 @@ bun run build        # 构建
 - Naive UI 组件已通过 `unplugin-vue-components` 自动注册，直接使用即可。
 - 优先使用 NaivePlus 组件：例如对于按钮、表单等场景，优先使用 `np-button`、`np-form` 等组件以提升开发效率
 
+## 弹窗
+
+- 弹窗宽度规范：[`../../.agents/docs/web/modal.md`](../../.agents/docs/web/modal.md)。
+- `preset="card"` 的弹窗必须用 `class` 显式设置宽度（如 `class="w-[94vw] xs:w-[420px] md:w-[460px]"`），不要写在 `content-class` 或 `style` 上。
+
 ## 布局
 
 - 提供 `classic` layout，以供管理页面后台使用

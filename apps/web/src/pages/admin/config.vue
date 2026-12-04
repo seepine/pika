@@ -55,11 +55,11 @@ const renderActions = (mode: Exclude<EditMode, ''>, formRef: Ref<FormInst | unde
   const editing = editMode.value === mode
   return (
     <div class="flex flex-row gap-2">
-      <NpButton props={{ size: 'small' }} onClick={() => switchEditMode(mode)}>
+      <NpButton size="small" onClick={() => switchEditMode(mode)}>
         {editing ? t('cancel') : t('configure')}
       </NpButton>
       {editing ? (
-        <NpButton props={{ size: 'small' }} type="primary" onClick={() => formRef.value?.submit()}>
+        <NpButton size="small" type="primary" onClick={() => formRef.value?.submit()}>
           {t('save')}
         </NpButton>
       ) : undefined}

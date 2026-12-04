@@ -1,5 +1,5 @@
 import { useModal } from 'naive-ui'
-import type { CSSProperties, VNodeChild } from 'vue'
+import type { VNodeChild } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { LocaleMessages } from '@/utils/i18n'
 
@@ -24,8 +24,8 @@ type Opts = {
   onCancel?: () => void
   /** 对话框以任意方式关闭时触发（确认 / 取消 / 关闭按钮 / 遮罩） */
   onClose?: () => void
-  /** 弹窗容器样式：例如 { width: '480px' } 用于内容量大的弹窗，避免每个弹窗都写全局 CSS */
-  style?: CSSProperties
+  /** 弹窗卡片附加类名，覆盖默认宽度时使用 */
+  class?: string
 }
 
 export const useConfirmModal = () => {
@@ -48,7 +48,7 @@ export const useConfirmModal = () => {
       autoFocus: false,
       transformOrigin: 'center',
       positiveText: opts.confirmText || t('confirm'),
-      style: opts.style,
+      class: opts.class,
       onPositiveClick: async () => {
         inst.loading = true
         try {

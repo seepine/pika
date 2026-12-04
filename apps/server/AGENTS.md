@@ -6,7 +6,7 @@
 - **ORM**: Drizzle ORM
 - **数据库**: PostgreSQL 或 PGlite
 - **验证**: Zod
-- **认证**: @elysia/jwt + `auth` 插件（`@/common/plugins/auth`，校验登录态与角色/权限）
+- **认证**: @elysia/jwt + `auth` 插件（`@/common/plugins/auth`）
 - **API 文档**: @elysia/openapi
 - **日志**: pino + pino-pretty
 - **缓存**: @seepine/cache
@@ -20,48 +20,26 @@
 common/             # 基础设施，与业务模块解耦
   cache.ts          # 缓存薄包装
   config.ts         # 配置（config-type.ts 提供类型）
-  db/               # 数据库连接和基础设施
-    index.ts        # 统一出口（useDb / withTransaction / closeDb / runMigrate）
-    client.ts       # 连接创建、关闭与迁移
-    tx.ts           # 事务上下文（AsyncLocalStorage）与重试
-    type.ts         # 对外统一类型
-    base/           # 公共列定义 (baseColumns、dayjsType)
-    plugins/        # 数据库驱动插件 (pglite 等)
+  db/               # 数据库连接与事务（index.ts 统一出口）
   email.ts          # 邮件
   files.ts          # 文件服务
-  hooks/            # 通用钩子（数据库迁移、snowflake 初始化等），在 hooks/index.ts 导入注册
-  locales/          # 基础设施字典（auth 鉴权/权限、zod 兜底文案）；业务文案在各模块 locales
+  hooks/            # 通用钩子，在 hooks/index.ts 导入注册
+  locales/          # 基础设施字典（auth、zod 兜底文案）
   log.ts            # 日志
-  plugins/          # 全局插件薄包装（i18n, timezone, auth, global-context），复用 @pika/elysia-plugins
+  plugins/          # 全局插件薄包装（i18n, timezone, auth, global-context）
   rate-limit.ts     # 多窗口限流
   snowflake.ts      # ID 生成
-  utils/            # 辅助工具（cluster, crypto, embed-assets）
+  utils/            # 辅助工具
   zod.ts            # Zod 扩展
 src/                # 业务模块
   index.ts          # 入口点
   app.ts            # Elysia 顶层装配，挂载各 module 的 app
-  system/           # system 模块（prefix: /system），核心业务（用户/认证/配置）
-    app.ts          # systemApp Elysia 实例
-    __test__/       # 模块内测试
-    hooks/          # 模块自己的钩子，app.ts 中 import './hooks' 注册
-    locales/        # 模块自包含 i18n（zh, en）
-    repositories/   # 数据访问抽象类
-    schemas/        # Drizzle schema 定义
-    routes/         # 路由（auth/captcha/file/user/admin/config/system）
-    services/       # 业务逻辑
-    utils/          # 模块内工具（验证码、校验）
+  system/           # system 模块（prefix: /system）
   demo/             # demo 模块（prefix: /demo），示例与健康检查
-    app.ts          # demoApp Elysia 实例
-    __test__/       # 模块内测试
-    hooks/          # 模块自己的钩子，app.ts 中 import './hooks' 注册
-    locales/        # 模块自包含 i18n（zh, en）
-    routes/         # 路由
   [moduleName]/     # 新增模块按统一约定扩充（详见 .agents/docs/server/modules.md）
 drizzle/            # 数据库迁移文件
 public/             # 静态资源
 ```
-
-**模块是 server 的核心组织单位**。详细约定与新增步骤查看 modules.md。
 
 ## 常用命令
 
@@ -105,12 +83,9 @@ bun run db:kit           # 打开 drizzle-kit 交互命令
 
 ### 导入 & 模块风格
 
-导入示例
-
 ```typescript
 // 外部依赖优先
 import { Elysia } from 'elysia'
-import { z } from 'zod'
 
 // 内部绝对导入：@/common/* 指向基础设施，@/* 指向 src/ 下的业务模块
 import { log } from '@/common/log'
@@ -120,45 +95,23 @@ import { AuthService } from '@/system/services/auth'
 import type { JwtPayload } from '@/common/plugins/auth'
 ```
 
-若导入未使用，则应移除该导入语句。
+未使用的导入必须移除。
 
-## modules - 模块
+## 专项规范
 
-完整模块化规范（目录约定、app.ts/routes 模板、跨模块协作、新增模块步骤）查看 `.agents/docs/server/modules.md`。
-
-## routes - 路由
-
-完整路由规范查看 `.agents/docs/server/routes.md`。
-
-## services - 业务逻辑
-
-完整业务逻辑规范查看 `.agents/docs/server/services.md`。
-
-## security - 安全规范
-
-完整安全规范（加锁、限流、二次验证、越权与敏感数据）查看 `.agents/docs/server/security.md`。
-
-## i18n - 国际化
-
-完整 Server 国际化规范查看 `.agents/docs/server/i18n.md`。
-
-## timezone - 时区
-
-完整 Server 时区规范查看 `.agents/docs/server/timezone.md`。
-
-## db - 数据库
-
-完整数据库规范查看 `.agents/docs/server/db.md`。
-
-## hooks - 钩子
-
-完整钩子规范查看 `.agents/docs/server/hooks.md`。
+- 模块：`.agents/docs/server/modules.md`
+- 路由：`.agents/docs/server/routes.md`
+- 业务逻辑：`.agents/docs/server/services.md`
+- 安全：`.agents/docs/server/security.md`
+- 国际化：`.agents/docs/server/i18n.md`
+- 时区：`.agents/docs/server/timezone.md`
+- 数据库：`.agents/docs/server/db.md`
+- 钩子：`.agents/docs/server/hooks.md`
 
 ## 测试
 
 测试文件与被测代码就近存放，不使用顶层 `test/` 目录。
 
-- **common**：与源文件同名、同目录，如 `common/plugins/i18n.test.ts`、`common/utils/crypto.test.ts`
-- **业务模块**：统一放在 `src/<module>/__test__/`，内部按 `routes/`、`services/` 镜像源码目录，如 `src/system/__test__/routes/admin/user.test.ts`
-- **场景细分**：同一源文件有多个场景时追加后缀，如 `routes/user-email.test.ts`、`routes/user-check.test.ts`
-- **运行**：仓库根 `bun run test:server` 或 `bun test`（apps/server 内）
+- **common**：与源文件同名、同目录，如 `common/utils/crypto.test.ts`
+- **业务模块**：统一放在 `src/<module>/__test__/`，内部镜像源码目录，如 `src/system/__test__/routes/admin/user.test.ts`
+- **场景细分**：同一源文件有多个场景时追加后缀，如 `routes/user-email.test.ts`

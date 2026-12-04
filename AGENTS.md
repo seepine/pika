@@ -1,10 +1,6 @@
 # AGENTS.md
 
-本文件为 AI Coding 在本仓库中工作时提供指导。
-
-## 基础
-
-### 项目结构
+## 项目结构
 
 ```ini
 .agents/
@@ -25,7 +21,7 @@ packages
 docker/             # dockerfile 相关文件
 ```
 
-### 常用命令
+## 常用命令
 
 ```bash
 # 开发
@@ -44,7 +40,7 @@ bun run db:gen
 bun run db:kit
 ```
 
-### 文档
+## 文档
 
 - bun: https://bun.com/llms.txt
 - elysia: https://elysiajs.com/llms.txt
@@ -52,35 +48,23 @@ bun run db:kit
 - naivePlus: https://naiveplus.seepine.com/llms.txt
 - esToolkit: https://es-toolkit.dev/llms.txt
 
-## server
+## 子项目规范
 
-完整 server 规范查看 `./apps/server/AGENTS.md`
-
-## web
-
-完整 web 规范查看 `./apps/web/AGENTS.md`
-
-## packages
-
-完整 packages 规范查看 `./packages/AGENTS.md`
+- server: `./apps/server/AGENTS.md`
+- web: `./apps/web/AGENTS.md`
+- packages: `./packages/AGENTS.md`
 
 ## 测试
 
-按需进行以下几种测试
+- 后端：必要时编写测试用例。
+- 前端：使用 `ego-lite` / `chrome-devtools` 等技能进行真实操作验证。
 
-- 后端：必要时，需要编写测试用例
-- 前端：使用 `ego-lite`/`chrome-devtools` 等技能进行真实操作验证
+## 协作流程
 
-## 注意
-
-全程使用中文交流
-
-- 开始前
-
-使用 `.agents/skills/karpathy-guidelines` skill
-
-- 完成后，按照以下步骤进行：
-  1. 使用 `.agents/skills/code-simplifier/SKILL.md` 对代码进行简化。
-  2. 使用 `bun run lint` 对代码进行格式化，确保符合项目的代码规范。
-  3. 使用 `bun run check` 对代码进行检查，确保符合项目的类型规范。
-  4. 使用 `bun run test` 执行测试用例，确保所有测试都通过。
+- 全程使用中文交流。
+- 开始前：使用 `.agents/skills/karpathy-guidelines` skill。
+- 完成后依次执行：
+  1. 使用 `.agents/skills/code-simplifier/SKILL.md` 简化代码。
+  2. `bun run lint` 格式化。
+  3. `bun run check` 检查类型。
+  4. `bun run test` 执行测试。

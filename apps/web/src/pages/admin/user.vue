@@ -7,9 +7,9 @@
     <n-modal
       v-model:show="resetVisible"
       preset="card"
+      class="w-[94vw] xs:w-[420px]"
       content-class="pb-0!"
       :title="t('resetTitle')"
-      style="width: 420px"
     >
       <np-form v-model="resetForm" :option="resetOption" />
     </n-modal>

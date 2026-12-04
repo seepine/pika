@@ -8,7 +8,7 @@
       <n-icon class="i-mdi-shield-key"></n-icon>
     </template>
     <template #suffix>
-      <np-button type="primary" :disabled="disabled" text :click="handleClick">
+      <np-button type="primary" :disabled="disabled" :props="{ text: true }" :click="handleClick">
         {{ text }}
       </np-button>
     </template>

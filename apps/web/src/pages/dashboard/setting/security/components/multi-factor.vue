@@ -10,7 +10,7 @@
       :mask-closable="false"
       :close-on-esc="false"
       :auto-focus="false"
-      content-class="md:w-[460px] xs:w-[420px] w-[94vw]"
+      class="w-[94vw] xs:w-[420px] md:w-[460px]"
     >
       <div>
         <div v-if="setupStep === 1" class="flex flex-col items-center gap-2">
@@ -21,7 +21,7 @@
           <n-text depth="3" class="text-xs mt-4">{{ t('scanTip') }}</n-text>
           <n-input :value="secret" readonly size="small">
             <template #suffix>
-              <np-button text :click="() => handleCopy(secret)">
+              <np-button :props="{ text: true }" :click="() => handleCopy(secret)">
                 <n-icon class="mr-1">
                   <transition name="zoom-out" mode="out-in">
                     <span
@@ -77,7 +77,7 @@
       v-model:show="codesVisible"
       preset="card"
       :title="t('recoveryCodeLabel')"
-      content-class="md:w-[460px] xs:w-[420px] w-[94vw]"
+      class="w-[94vw] xs:w-[420px] md:w-[460px]"
       :mask-closable="false"
       :close-on-esc="false"
     >
@@ -301,7 +301,7 @@ const actionButton = (config: {
   click: () => void | Promise<void>
 }) => (
   <div class="flex flex-row gap-2 pl-2">
-    <NpButton props={{ size: 'small' }} type={config.type ?? 'default'} click={config.click}>
+    <NpButton size="small" type={config.type ?? 'default'} click={config.click}>
       {config.text}
     </NpButton>
   </div>

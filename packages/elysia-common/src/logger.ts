@@ -42,6 +42,10 @@ export const createLogger = ({ level, mode, filePath }: CreateLoggerOptions): Lo
   return pino(
     {
       level,
+      serializers: {
+        // pino 默认只给 err 键配 Error serializer，这里补齐常用的 error 键
+        error: pino.stdSerializers.err,
+      },
     },
     PinoPretty({
       // 开发环境启用同步日志，生产环境异步日志

@@ -130,15 +130,16 @@ describe('rateLimit 降级与兜底', () => {
 
   test('多窗口组合命中后拒绝并释放锁', async () => {
     const cache = createCache()
-    const opts = { second: 5, minute: 2 }
+    // 用分钟/小时窗口，避免 4 次请求跨秒边界时 second 计数被裁剪
+    const opts = { minute: 5, hour: 2 }
     await rateLimit(cache, opts, 'multi')
     await rateLimit(cache, opts, 'multi')
-    // 第 3、4 次：second 未超，minute 超过 2，逐窗口检查在 minute 处拒绝
+    // 第 3、4 次：minute 未超，hour 超过 2，逐窗口检查在 hour 处拒绝
     await expect(rateLimit(cache, opts, 'multi')).rejects.toThrow(RateLimitError)
     await expect(rateLimit(cache, opts, 'multi')).rejects.toThrow(RateLimitError)
-    // 拒绝发生在 minute 窗口，但 second 已先计数（第 4 次累计为 4）
-    const secondData = await cache.get<Record<number, number>>('rate-limit:multi:second')
-    expect(Object.values(secondData ?? {}).reduce((sum, n) => sum + n, 0)).toBe(4)
+    // 拒绝发生在 hour 窗口，但 minute 已先计数（第 4 次累计为 4）
+    const minuteData = await cache.get<Record<number, number>>('rate-limit:multi:minute')
+    expect(Object.values(minuteData ?? {}).reduce((sum, n) => sum + n, 0)).toBe(4)
     // 锁已释放：能立即重新获取，而非等到超时
     await expect(cache.lock('rate-limit:multi', () => 'acquired', 0.1)).resolves.toBe('acquired')
   })

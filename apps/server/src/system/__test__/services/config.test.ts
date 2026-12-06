@@ -82,9 +82,16 @@ describe('ConfigService.update 校验与写入', () => {
   })
 
   test('并发重置后，基于锁外旧快照通过校验的 patch 不得落库', async () => {
+    // 测试库跨文件共享，先显式写入无 OSS 字段的基线，避免依赖其它测试文件的执行顺序
+    const current = await ConfigRepository.findFirst()
+    await ConfigRepository.updateById(current!.id, {
+      auth: fakeConfig.auth,
+      mail: fakeConfig.mail,
+      file: fakeConfig.file,
+    })
     const before = await ConfigRepository.findFirst()
     // 用例前提：库中 OSS 未启用且无 OSS 字段
-    expect(before?.file.ossEnabled).toBeFalse()
+    expect(before?.file).toEqual(fakeConfig.file)
 
     // 模拟并发：锁外读到 OSS 字段齐全的旧快照，锁内读到已被重置的当前值
     let inLock = false

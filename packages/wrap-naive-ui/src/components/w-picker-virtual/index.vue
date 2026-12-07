@@ -277,7 +277,6 @@ const handleSelect = (option: WPickerVirtualOption) => {
   font-size: var(--w-picker-virtual-font-size);
   color: var(--w-picker-virtual-text-color);
   white-space: nowrap;
-  cursor: pointer;
   transition:
     color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
     background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);

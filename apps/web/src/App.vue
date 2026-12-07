@@ -2,6 +2,7 @@
   <n-config-provider
     :theme="configProviderProps.theme"
     :theme-overrides="configProviderProps.themeOverrides"
+    :component-options="componentOptions"
     :locale="configProviderProps.locale"
     :date-locale="configProviderProps.dateLocale"
     class="h-full w-full"
@@ -31,18 +32,32 @@ import type { NpComponentOptions } from 'naive-plus'
 
 useUpdateListener()
 
+const { currentSize, configProviderProps, componentOptions, primaryColor } =
+  storeToRefs(useThemeConfigStore())
+const { locale } = storeToRefs(useLocaleStore())
+
 // 注入 w-upload / w-avatar-upload 的全局默认 customRequest
 const wrapUiComponentOptions = computed<WComponentOptions>(() => ({
   Upload: { customRequest: useGlobalUpload() },
+}))
+
+// np config provider
+const npComponentOptions = computed<NpComponentOptions>(() => ({
+  Table: {
+    operation: {
+      fixed: 'right',
+      width: 52,
+    },
+  },
+  CellGroup: {
+    size: currentSize.value,
+  },
 }))
 
 const userStore = useUserStore()
 if (userStore.isLogin) {
   userStore.userinfo(false)
 }
-
-const { configProviderProps, primaryColor } = storeToRefs(useThemeConfigStore())
-const { locale } = storeToRefs(useLocaleStore())
 
 // html 上的主题色变量供普通 CSS / scoped 样式使用，随主题色实时同步
 watchEffect(() => {
@@ -58,16 +73,6 @@ onMounted(() => {
   window.$notification = notification
   window.$loadingBar = loadingBar
   window.$modal = modal
-})
-
-// np config provider
-const npComponentOptions = ref<NpComponentOptions>({
-  Table: {
-    operation: {
-      fixed: 'right',
-      width: 52,
-    },
-  },
 })
 </script>
 

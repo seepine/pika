@@ -47,6 +47,12 @@ const styleVars = computed(() => {
     --np-cell-color-hover: var(--color-hover);
     --np-cell-border-color: var(--color-border);
 
+    &.np-cell__small {
+      --np-cell-padding-x: 10px;
+      --np-cell-padding-y: 8px;
+      --np-cell-control-gap: 10px;
+    }
+
     .np-cell__icon {
       .n-icon {
         width: var(--c-cell-icon-size);

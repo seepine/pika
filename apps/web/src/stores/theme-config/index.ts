@@ -6,73 +6,116 @@ import {
   lightTheme,
   zhCN,
   type ConfigProviderProps,
+  type GlobalComponentConfig,
+  type GlobalThemeOverrides,
 } from 'naive-ui'
 import { defineStore } from 'pinia'
 import { toMerged } from 'es-toolkit'
 
-const sizeConfig: ConfigProviderProps = {
-  themeOverrides: {
-    Button: {
-      borderRadiusMedium: '8px',
-      borderRadiusSmall: '6px',
-      fontSizeSmall: '13px',
-      fontSizeTiny: '12px',
-      iconSizeSmall: '16px',
-    },
-    Input: {
-      borderRadius: '6px',
-      paddingSmall: '8px',
-    },
-    Card: {
-      borderRadius: '8px',
-      paddingMedium: '16px',
-    },
-    Dialog: {
-      padding: '16px 20px 20px 20px',
-      closeMargin: '16px 16px 0 0',
-    },
-    Modal: {
-      peers: {
-        Card: {
-          titleFontSizeMedium: '16px',
-        },
-        Dialog: {
-          titleFontSize: '16px',
-        },
-      },
-    },
-    Dropdown: {
-      borderRadius: '6px',
-    },
-    Scrollbar: {
-      railInsetVerticalRight: '2px 0px 2px auto',
-      railInsetHorizontalBottom: 'auto 2px 0px 2px',
-    },
-    Tag: {
-      fontSizeTiny: '11px',
-    },
-    Tabs: {
-      tabGapSmallLine: '6px',
-      tabGapMediumLine: '8px',
-      tabPaddingSmallLine: '4px 6px',
-      tabPaddingMediumLine: '6px 8px',
-    },
-    Form: {
-      feedbackFontSizeMedium: '12px',
-      labelFontSizeLeftMedium: '13px',
-      labelFontSizeTopMedium: '13px',
-    },
-  },
-}
+// 需要统一设置 size 的组件
+const SIZE_COMPONENTS: Array<keyof GlobalComponentConfig> = [
+  'AutoComplete',
+  'Button',
+  'Card',
+  'Cascader',
+  'Checkbox',
+  'ColorPicker',
+  'DataTable',
+  'Descriptions',
+  'Dropdown',
+  'DynamicTags',
+  'Form',
+  'Input',
+  'InputNumber',
+  'InputOtp',
+  'Mention',
+  'Pagination',
+  'Popselect',
+  'Radio',
+  'Rate',
+  'Result',
+  'Select',
+  'Skeleton',
+  'Space',
+  'Switch',
+  'Table',
+  'Tabs',
+  'Tag',
+  'TimePicker',
+  'Transfer',
+  'TreeSelect',
+]
 
 export const useThemeConfigStore = defineStore('theme-config', () => {
   const themeStore = useThemeStore()
   const localeStore = useLocaleStore()
 
-  /** 当前模式下的主题色三个色值 */
+  const currentSize = ref<'small' | 'medium' | 'large'>('medium')
+
   const primaryColor = computed(
     () => primaryColorPresets[themeStore.primaryColor][themeStore.isDark ? 'dark' : 'light'],
   )
+
+  // 尺寸相关的主题覆盖，随 currentSize 变化
+  const sizeThemeOverrides = computed<GlobalThemeOverrides>(() => {
+    return {
+      Button: {
+        borderRadiusMedium: '8px',
+        borderRadiusSmall: '6px',
+        fontSizeSmall: '13px',
+        fontSizeTiny: '12px',
+        iconSizeSmall: '16px',
+      },
+      Input: {
+        borderRadius: '6px',
+        paddingSmall: '8px',
+        fontSizeSmall: '13px',
+        iconSize: currentSize.value === 'small' ? '14px' : undefined,
+      },
+      Card: {
+        borderRadius: '8px',
+        paddingMedium: '16px',
+      },
+      Dialog: {
+        padding: '16px 20px 20px 20px',
+        closeMargin: '16px 16px 0 0',
+      },
+      Modal: {
+        peers: {
+          Card: {
+            titleFontSizeMedium: '16px',
+          },
+          Dialog: {
+            titleFontSize: '16px',
+          },
+        },
+      },
+      Dropdown: {
+        borderRadius: '6px',
+      },
+      Scrollbar: {
+        railInsetVerticalRight: '2px 0px 2px auto',
+        railInsetHorizontalBottom: 'auto 2px 0px 2px',
+      },
+      Tag: {
+        fontSizeTiny: '11px',
+      },
+      Tabs: {
+        tabGapSmallLine: '8px',
+        tabGapMediumLine: '10px',
+        tabPaddingSmallLine: '6px 8px',
+        tabPaddingMediumLine: '8px 10px',
+      },
+      Form: {
+        labelFontSizeLeftSmall: '12px',
+        labelFontSizeTopSmall: '12px',
+        feedbackFontSizeSmall: '11px',
+        labelFontSizeLeftMedium: '13px',
+        labelFontSizeTopMedium: '13px',
+        feedbackFontSizeMedium: '12px',
+      },
+    }
+  })
 
   const themeConfig = computed<ConfigProviderProps>(() => {
     const isDark = themeStore.isDark
@@ -107,13 +150,13 @@ export const useThemeConfigStore = defineStore('theme-config', () => {
             colorHover: isDark ? 'rgba(255,255,255,0.12)' : 'rgba(46,51,56,0.09)',
           },
           InternalSelectMenu: {
-            color: 'var(--color-bg-3)',
+            color: isDark ? 'var(--color-bg-3)' : undefined,
           },
           TreeSelect: {
             menuColor: 'var(--color-bg-2)',
           },
           Popover: {
-            color: 'var(--color-bg-3)',
+            color: isDark ? 'var(--color-bg-3)' : undefined,
           },
           Dropdown: {
             color: isDark ? 'var(--color-bg-3)' : undefined,
@@ -136,25 +179,36 @@ export const useThemeConfigStore = defineStore('theme-config', () => {
           },
         },
       } as ConfigProviderProps,
-      sizeConfig,
+      { themeOverrides: sizeThemeOverrides.value },
     )
   })
 
-  const localeConfig = computed(() => {
+  const configProviderProps = computed<ConfigProviderProps>(() => {
     const isZh = localeStore.locale === 'zh'
     return {
+      ...themeConfig.value,
       locale: isZh ? zhCN : enUS,
       dateLocale: isZh ? dateZhCN : dateEnUS,
     }
   })
 
-  const configProviderProps = computed<ConfigProviderProps>(() => ({
-    ...themeConfig.value,
-    ...localeConfig.value,
-  }))
+  const componentOptions = computed<GlobalComponentConfig>(() => {
+    const size = currentSize.value
+    return {
+      ...Object.fromEntries(SIZE_COMPONENTS.map((name) => [name, { size }])),
+      DynamicInput: { buttonSize: size },
+      DatePicker: { size, timePickerSize: size },
+    }
+  })
 
   return {
+    currentSize,
     primaryColor,
+    componentOptions,
     configProviderProps,
   }
 })
+
+if (import.meta.hot) {
+  import.meta.hot.accept(acceptHMRUpdate(useThemeConfigStore, import.meta.hot))
+}

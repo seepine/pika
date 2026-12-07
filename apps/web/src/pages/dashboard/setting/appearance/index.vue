@@ -23,7 +23,7 @@
 </template>
 <script setup lang="tsx">
 import type { NpCellGroupOption } from 'naive-plus'
-import { NColorPicker, NSlider } from 'naive-ui'
+import { NColorPicker, NIcon, NSlider, NTooltip } from 'naive-ui'
 import { MAIN_BG_BLUR_MAX } from '@pika/shared'
 import { useI18n } from 'vue-i18n'
 import { i18nTitle } from '@/utils/i18n-title'
@@ -134,7 +134,17 @@ const styleOptions = (mode: 'light' | 'dark'): NpCellGroupOption[] => {
         ),
     },
     {
-      label: t('background'),
+      label: () => (
+        <div class="flex items-center gap-1">
+          <span>{t('background')}</span>
+          <NTooltip contentClass="max-w-48">
+            {{
+              trigger: () => <NIcon class="i-mdi-information-outline color-text-2" />,
+              default: () => t('backgroundTip'),
+            }}
+          </NTooltip>
+        </div>
+      ),
       value: () => (
         <BackgroundPicker
           mode={mode}
@@ -174,6 +184,7 @@ zh:
   sidebarBgColor: 侧边栏背景色
   sidebarBgTransparency: 侧边栏透明度
   background: 背景
+  backgroundTip: 背景图仅在首页生效，避免影响其他页面内容可读性
   mainBgBlur: 背景模糊
   preview: 预览
 en:
@@ -184,6 +195,7 @@ en:
   sidebarBgColor: Sidebar background color
   sidebarBgTransparency: Sidebar transparency
   background: Background
+  backgroundTip: Background image only applies to the home page, keeping other pages readable
   mainBgBlur: Background blur
   preview: Preview
 </i18n>

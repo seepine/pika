@@ -8,7 +8,7 @@
     @uploaded="(url) => emit('uploaded', url)"
   >
     <div
-      class="relative cursor-pointer overflow-hidden"
+      class="relative overflow-hidden"
       :class="merged.round ? 'rounded-full' : 'rounded-[3px]'"
       :style="{ width: `${sizePx}px`, height: `${sizePx}px` }"
     >

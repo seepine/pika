@@ -36,9 +36,10 @@ const { currentSize, configProviderProps, componentOptions, primaryColor } =
   storeToRefs(useThemeConfigStore())
 const { locale } = storeToRefs(useLocaleStore())
 
-// 注入 w-upload / w-avatar-upload 的全局默认 customRequest
+// wrap-naive-ui config provider
 const wrapUiComponentOptions = computed<WComponentOptions>(() => ({
   Upload: { customRequest: useGlobalUpload() },
+  IconButton: { size: currentSize.value },
 }))
 
 // np config provider

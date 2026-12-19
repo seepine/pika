@@ -20,6 +20,8 @@ export interface WPickerProps<K extends string = string> {
   placeholder: string
 
   placement?: DropdownProps['placement']
+  /** 透传给 n-dropdown 的主题变量，用于调整选项高度等布局 */
+  themeOverrides?: DropdownProps['themeOverrides']
   /**
    * 自定义展示区
    * @returns 返回字符串或 VNode 会作为 trigger 区渲染，返回 `undefined` 表示未选中，将展示 placeholder

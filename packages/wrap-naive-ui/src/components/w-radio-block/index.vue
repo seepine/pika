@@ -68,7 +68,7 @@ const value = computed({
     }
 
     &.n-tabs--small-size .n-tabs-tab__label {
-      font-size: 12px;
+      font-size: 13px;
       line-height: 14px;
     }
 

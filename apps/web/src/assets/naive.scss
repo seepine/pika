@@ -81,6 +81,12 @@ html[theme-mode='dark'] .n-base-selection {
 .n-base-close {
   cursor: default !important;
 }
+.n-tree-node {
+  .n-tree-node-switcher,
+  .n-tree-node-content {
+    cursor: default !important;
+  }
+}
 
 // 优化字号
 .n-dropdown {

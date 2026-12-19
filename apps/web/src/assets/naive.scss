@@ -87,6 +87,9 @@ html[theme-mode='dark'] .n-base-selection {
     cursor: default !important;
   }
 }
+.n-radio:not(.n-radio--disabled) {
+  cursor: default;
+}
 
 // 优化字号
 .n-dropdown {
@@ -112,5 +115,11 @@ html[theme-mode='dark'] .n-base-selection {
     display: flex;
     flex-direction: column;
     gap: inherit;
+  }
+}
+.n-select-menu {
+  font-size: var(--n-option-font-size);
+  &.n-base-select-menu .n-base-select-group-header {
+    font-size: 0.85em !important;
   }
 }

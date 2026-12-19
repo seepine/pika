@@ -58,19 +58,32 @@ export const useThemeConfigStore = defineStore('theme-config', () => {
 
   // 尺寸相关的主题覆盖，随 currentSize 变化
   const sizeThemeOverrides = computed<GlobalThemeOverrides>(() => {
+    const size = currentSize.value
     return {
       Button: {
-        borderRadiusMedium: '8px',
         borderRadiusSmall: '6px',
+        borderRadiusMedium: '8px',
         fontSizeSmall: '13px',
         fontSizeTiny: '12px',
         iconSizeSmall: '16px',
       },
       Input: {
-        borderRadius: '6px',
+        borderRadius: size === 'small' ? '6px' : '8px',
         paddingSmall: '8px',
         fontSizeSmall: '13px',
-        iconSize: currentSize.value === 'small' ? '14px' : undefined,
+        iconSize: size === 'small' ? '14px' : undefined,
+      },
+      Select: {
+        peers: {
+          InternalSelection: {
+            fontSizeSmall: '13px',
+            borderRadius: size === 'small' ? '6px' : '8px',
+          },
+          InternalSelectMenu: {
+            optionFontSizeMedium: size === 'small' ? '13px' : undefined,
+            optionHeightMedium: size === 'small' ? '28px' : undefined,
+          },
+        },
       },
       Card: {
         borderRadius: '8px',
@@ -79,6 +92,10 @@ export const useThemeConfigStore = defineStore('theme-config', () => {
       Dialog: {
         padding: '16px 20px 20px 20px',
         closeMargin: '16px 16px 0 0',
+      },
+      Radio: {
+        fontSizeSmall: '13px',
+        radioSizeSmall: '13px',
       },
       Modal: {
         peers: {
@@ -142,6 +159,9 @@ export const useThemeConfigStore = defineStore('theme-config', () => {
           },
           Button: {
             waveOpacity: 0,
+          },
+          Card: {
+            colorModal: 'color-mix(in srgb, var(--color-bg-3), transparent 60%)',
           },
           Input: {
             color: isDark ? 'rgba(255, 255, 255, .08)' : 'rgba(46, 51, 56, .05)',

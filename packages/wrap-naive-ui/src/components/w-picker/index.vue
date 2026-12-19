@@ -7,6 +7,7 @@
     scrollable
     :options="merged.options"
     :value="modelValue"
+    :theme-overrides="merged.themeOverrides"
     :disabled="merged.disabled"
     :placement="merged.placement"
     @select="handleSelect"

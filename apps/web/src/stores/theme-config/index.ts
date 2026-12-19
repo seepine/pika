@@ -158,6 +158,9 @@ export const useThemeConfigStore = defineStore('theme-config', () => {
           Popover: {
             color: isDark ? 'var(--color-bg-3)' : undefined,
           },
+          Drawer: {
+            color: isDark ? 'var(--color-bg-2)' : undefined,
+          },
           Dropdown: {
             color: isDark ? 'var(--color-bg-3)' : undefined,
           },

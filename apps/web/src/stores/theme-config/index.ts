@@ -80,10 +80,31 @@ export const useThemeConfigStore = defineStore('theme-config', () => {
             borderRadius: size === 'small' ? '6px' : '8px',
           },
           InternalSelectMenu: {
+            optionPaddingMedium: size === 'small' ? '0 10px' : '0 12px',
             optionFontSizeMedium: size === 'small' ? '13px' : undefined,
             optionHeightMedium: size === 'small' ? '28px' : undefined,
           },
         },
+      },
+      TreeSelect: {
+        peers: {
+          Tree: {
+            fontSize: size === 'small' ? '13px' : undefined,
+            nodeHeight: size === 'small' ? '28px' : '34px',
+            nodeWrapperPadding: '0',
+          },
+          Empty: {
+            iconSizeMedium: size === 'small' ? '36px' : undefined,
+            fontSizeMedium: size === 'small' ? '13px' : undefined,
+          },
+          InternalSelection: {
+            fontSizeSmall: '13px',
+            borderRadius: size === 'small' ? '6px' : '8px',
+          },
+        },
+      },
+      Tree: {
+        fontSize: size === 'small' ? '13px' : undefined,
       },
       Card: {
         borderRadius: '8px',
@@ -173,7 +194,12 @@ export const useThemeConfigStore = defineStore('theme-config', () => {
             color: isDark ? 'var(--color-bg-3)' : undefined,
           },
           TreeSelect: {
-            menuColor: 'var(--color-bg-2)',
+            menuColor: isDark ? 'var(--color-bg-3)' : 'var(--color-bg-2)',
+            peers: {
+              InternalSelection: {
+                color: isDark ? 'var(--color-bg-3)' : undefined,
+              },
+            },
           },
           Popover: {
             color: isDark ? 'var(--color-bg-3)' : undefined,

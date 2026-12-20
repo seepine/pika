@@ -55,6 +55,10 @@ html[theme-mode='dark'] .n-base-selection {
 .n-base-select-menu .n-base-select-option.n-base-select-option--grouped {
   padding-left: var(--n-option-padding-left);
 }
+// 修复设置 indent 值，左边距过小问题
+.n-tree-node-switcher {
+  margin-left: 4px;
+}
 
 // 消除 cursor pointer
 .n-button,

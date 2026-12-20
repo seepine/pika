@@ -1,6 +1,7 @@
 import { and, eq, isNull, lt, or, sql } from 'drizzle-orm'
 import dayjs from 'dayjs'
 import { useDb, withTransaction } from '@/common/db'
+import { count } from '@/common/db/core/count'
 import {
   userMultiFactor,
   userMultiFactorLog,
@@ -129,7 +130,7 @@ export abstract class UserMultiFactorRepository {
   static async countRecentFailures(userId: string, minutes: number): Promise<number> {
     const cutoff = dayjs().subtract(minutes, 'minute').toISOString()
     const [row] = await useDb()
-      .select({ count: sql<number>`count(*)` })
+      .select(count())
       .from(userMultiFactorLog)
       .where(
         and(

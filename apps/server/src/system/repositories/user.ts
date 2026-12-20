@@ -1,8 +1,9 @@
-import { and, desc, eq, ilike, or, sql } from 'drizzle-orm'
+import { and, desc, eq, or } from 'drizzle-orm'
 import { user, type User, type UserInsert } from '@/system/schemas/user'
-import { escapeLike } from '@/system/utils/sql'
 import dayjs from 'dayjs'
 import { useDb, withTransaction } from '@/common/db'
+import { count } from '@/common/db/core/count'
+import { ilikeEscape } from '@/common/db/core/like'
 import { t } from '@/common/plugins/i18n'
 import { userPreference } from '@/system/schemas/user-preference'
 import { userMultiFactor } from '@/system/schemas/user-multi-factor'
@@ -31,13 +32,12 @@ export abstract class UserRepository {
     phoneNumberVerified?: boolean
   }) {
     const { page, pageSize, keyword, emailVerified, phoneNumberVerified } = params
-    const pattern = keyword ? `%${escapeLike(keyword)}%` : undefined
     const where = and(
-      pattern
+      keyword
         ? or(
-            ilike(user.name, pattern),
-            ilike(user.email, pattern),
-            ilike(user.phoneNumber, pattern),
+            ilikeEscape(user.name, keyword),
+            ilikeEscape(user.email, keyword),
+            ilikeEscape(user.phoneNumber, keyword),
           )
         : undefined,
       emailVerified !== undefined ? eq(user.emailVerified, emailVerified) : undefined,
@@ -54,10 +54,7 @@ export abstract class UserRepository {
       .orderBy(desc(user.createAt), desc(user.id))
       .limit(pageSize)
       .offset((page - 1) * pageSize)
-    const [countRow] = await useDb()
-      .select({ count: sql<number>`count(*)` })
-      .from(user)
-      .where(where)
+    const [countRow] = await useDb().select(count()).from(user).where(where)
 
     return { items, total: Number(countRow?.count ?? 0) }
   }

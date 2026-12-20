@@ -16,6 +16,33 @@
 - 必须包含基础 CRUD 方法
 - 通过 `useDb()`（来自 `@/common/db`）获取数据库实例
 
+## 模糊查询
+
+用户输入的模糊查询统一用 `likeEscape` / `ilikeEscape` 转义版，不要使用默认的 `like` / `ilike` 和手拼 `%`：
+
+```ts
+import { likeEscape } from '@/common/db/core/like'
+
+.where(likeEscape(user.name, keyword))
+```
+
+- `likeEscape` / `ilikeEscape`：包含匹配（`%关键词%`）
+- `likeEscapeLeft` / `ilikeEscapeLeft`：后缀匹配（`%关键词`）
+- `likeEscapeRight` / `ilikeEscapeRight`：前缀匹配（`关键词%`）
+
+`like` 区分大小写，`ilike` 忽略大小写；关键词中的 `%`、`_`、`\` 按字面量处理；精确匹配用 `eq`。
+
+## 计数
+
+统计总数统一用 `count()`（来自 `@/common/db/core/count`），不要手写 ``sql<number>`count(*)` ``：
+
+```ts
+import { count } from '@/common/db/core/count'
+
+const [row] = await useDb().select(count()).from(user).where(where)
+const total = Number(row?.count ?? 0)
+```
+
 ## 事务
 
 - 多条写入需要原子性时，统一用 `withTransaction`（来自 `@/common/db`）：

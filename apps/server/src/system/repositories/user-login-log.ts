@@ -1,4 +1,4 @@
-import { eq, and, desc, ilike, or, sql } from 'drizzle-orm'
+import { eq, and, desc, or, sql } from 'drizzle-orm'
 import {
   userLoginLog,
   truncateUserAgent,
@@ -7,7 +7,8 @@ import {
   type UserLoginLogInsert,
 } from '@/system/schemas/user-login-log'
 import { useDb } from '@/common/db'
-import { escapeLike } from '@/system/utils/sql'
+import { count } from '@/common/db/core/count'
+import { ilikeEscape } from '@/common/db/core/like'
 import dayjs from 'dayjs'
 
 const isMobileDevice = (ua: string) => {
@@ -33,9 +34,9 @@ const detectDeviceType = (userAgent: string): DeviceType => {
   }
   return 'web'
 }
+
 export abstract class UserLoginLogRepository {
   static async save(data: Omit<UserLoginLogInsert, 'deviceType'>) {
-    // device
     const res = await useDb()
       .insert(userLoginLog)
       .values({
@@ -58,10 +59,9 @@ export abstract class UserLoginLogRepository {
     loginType?: LoginType
   }) {
     const { page, pageSize, keyword, success, loginType } = params
-    const pattern = keyword ? `%${escapeLike(keyword)}%` : undefined
     const where = and(
-      pattern
-        ? or(ilike(userLoginLog.username, pattern), ilike(userLoginLog.ip, pattern))
+      keyword
+        ? or(ilikeEscape(userLoginLog.username, keyword), ilikeEscape(userLoginLog.ip, keyword))
         : undefined,
       success !== undefined ? eq(userLoginLog.success, success) : undefined,
       loginType !== undefined ? eq(userLoginLog.loginType, loginType) : undefined,
@@ -75,10 +75,7 @@ export abstract class UserLoginLogRepository {
       .orderBy(desc(userLoginLog.createAt), desc(userLoginLog.id))
       .limit(pageSize)
       .offset((page - 1) * pageSize)
-    const [countRow] = await useDb()
-      .select({ count: sql<number>`count(*)` })
-      .from(userLoginLog)
-      .where(where)
+    const [countRow] = await useDb().select(count()).from(userLoginLog).where(where)
 
     return { items, total: Number(countRow?.count ?? 0) }
   }
@@ -89,8 +86,8 @@ export abstract class UserLoginLogRepository {
     minutes: number = 10,
   ): Promise<number> {
     const cutoff = dayjs().subtract(minutes, 'minute').toISOString()
-    const result = await useDb()
-      .select({ count: sql<number>`count(*)` })
+    const [row] = await useDb()
+      .select(count())
       .from(userLoginLog)
       .where(
         and(
@@ -100,6 +97,6 @@ export abstract class UserLoginLogRepository {
           sql`${userLoginLog.createAt} >= ${cutoff}`,
         ),
       )
-    return Number(result[0]?.count ?? 0)
+    return Number(row?.count ?? 0)
   }
 }

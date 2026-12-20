@@ -65,7 +65,7 @@ await MultiFactorService.verifyMultiFactorOrThrow({ userId, mfa: body, ip, userA
 ## 身份与数据
 
 - 身份只从 token 取（`user.sub`），不从 body/query 接收用户标识；操作他人资源前校验归属。
-- 查询条件用 Drizzle 参数化构造，LIKE 模式串必须经 `escapeLike` 转义。
+- 查询条件用 Drizzle 参数化构造，模糊查询使用 `likeEscape` / `ilikeEscape` 或对应的 `Left` / `Right` 变体。
 - `response` schema 显式列出字段，不返回含 `password` 等敏感字段的数据行。
 - 密码只存 `hashPassword`，密钥类数据加密或摘要后存储。
 - `HttpError` 的 `detail`/`data` 与日志不得出现密码、验证码、token、密钥。

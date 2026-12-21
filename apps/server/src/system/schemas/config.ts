@@ -1,5 +1,5 @@
-import { customType, snakeCase } from 'drizzle-orm/pg-core'
-import { baseColumns } from '@/common/db/base/columns'
+import { snakeCase } from 'drizzle-orm/pg-core'
+import { baseColumns, jsonType } from '@/common/db/base/columns'
 
 type AuthConfig = {
   /**
@@ -102,24 +102,6 @@ type FileConfig = {
     }
 )
 
-/**
- * JSON 配置组通用自定义类型。
- * 数据库存储为 `jsonb`，读写时按目标类型反序列化/序列化。
- */
-const configGroupType = <T>() =>
-  customType<{
-    data: T
-    driverData: T
-  }>({
-    dataType() {
-      return 'jsonb'
-    },
-  })
-
-const authType = configGroupType<AuthConfig>()
-const mailType = configGroupType<MailConfig>()
-const fileType = configGroupType<FileConfig>()
-
 const authDefaults: AuthConfig = {
   regEnabled: true,
   loginTypes: ['password'],
@@ -139,13 +121,13 @@ const fileDefaults: FileConfig = {
 
 export const config = snakeCase.table('config', (t) => ({
   ...baseColumns(t),
-  auth: authType()
+  auth: jsonType<AuthConfig>()
     .$defaultFn(() => authDefaults)
     .notNull(),
-  mail: mailType()
+  mail: jsonType<MailConfig>()
     .$defaultFn(() => mailDefaults)
     .notNull(),
-  file: fileType()
+  file: jsonType<FileConfig>()
     .$defaultFn(() => fileDefaults)
     .notNull(),
 }))

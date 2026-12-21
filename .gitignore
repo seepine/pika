@@ -43,8 +43,3 @@ yarn.lock
 package-lock.json
 pnpm-lock.yaml
 .pnpm-store
-
-# Agents
-docs/superpowers/
-docs/specs/
-.agents/reviewer/

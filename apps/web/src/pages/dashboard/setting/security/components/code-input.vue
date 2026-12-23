@@ -25,8 +25,9 @@ const props = defineProps<{
   value?: string
   /**
    * 点击即触发，例如先验证输入邮箱是否符合格式
+   * 返回 false 或抛出异常时不会弹出行为验证码
    */
-  onBefore?: () => Promise<void> | void
+  onBefore?: () => Promise<boolean | void> | boolean | void
   /**
    * 发送验证码，如 onBefore 通过且行为验证码通过时触发
    * @param uniqueId
@@ -59,7 +60,15 @@ const handleCaptchaSuccess = async (uniqueId: string) => {
 }
 
 const handleClick = async () => {
-  await props.onBefore?.()
+  let passed: boolean | void
+  try {
+    passed = await props.onBefore?.()
+  } catch {
+    return
+  }
+  if (passed === false) {
+    return
+  }
   captchaRef.value?.show()
 }
 </script>

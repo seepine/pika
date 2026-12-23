@@ -65,7 +65,10 @@ const handleCaptchaSuccess = (uniqueId: string) => {
 
 const handleSendCode = throttle(
   async () => {
-    await formRef.value?.validateFields(accountKey.value)
+    const result = await formRef.value?.validateFields(accountKey.value)
+    if (!result?.success) {
+      return
+    }
     formRef.value?.showCaptcha()
   },
   500,

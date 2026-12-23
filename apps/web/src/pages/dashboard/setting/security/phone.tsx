@@ -1,4 +1,4 @@
-import { type FormColumn, type FormInst, type FormOption, type Rule } from 'naive-plus'
+import { type FormColumn, type FormOption, type Rule } from 'naive-plus'
 import { NIcon } from 'naive-ui'
 import { PHONE_PATTERN } from '@pika/shared'
 import CodeInput from './components/code-input.vue'
@@ -45,11 +45,7 @@ type PhoneForm = {
   newCodeUniqueId: string
 }
 
-export const usePhone = (
-  currentPhone: Ref<string>,
-  phoneFormRef: Ref<FormInst | undefined>,
-  onSuccess: () => Promise<void> | void,
-) => {
+export const usePhone = (currentPhone: Ref<string>, onSuccess: () => Promise<void> | void) => {
   const { t } = useI18n({ useScope: 'isolated', messages })
   const phoneRule = (): Rule[] => [
     { required: true, trigger: ['input', 'blur'], message: t('required') },
@@ -90,7 +86,7 @@ export const usePhone = (
           rule: phoneRule(),
         },
         {
-          type: (data) => {
+          type: (data, ctx) => {
             return (
               <CodeInput
                 value={data.oldCode}
@@ -98,7 +94,8 @@ export const usePhone = (
                   data.oldCode = val
                 }}
                 onBefore={async () => {
-                  await phoneFormRef.value?.validateFields('oldPhone')
+                  const result = await ctx.validateFields('oldPhone')
+                  return result.success
                 }}
                 onSendCode={async (uniqueId) => {
                   data.oldCodeUniqueId = uniqueId
@@ -149,7 +146,7 @@ export const usePhone = (
         ],
       },
       {
-        type: (data) => {
+        type: (data, ctx) => {
           return (
             <CodeInput
               value={data.newCode}
@@ -157,7 +154,8 @@ export const usePhone = (
                 data.newCode = val
               }}
               onBefore={async () => {
-                await phoneFormRef.value?.validateFields('newPhone')
+                const result = await ctx.validateFields('newPhone')
+                return result.success
               }}
               onSendCode={async (uniqueId) => {
                 data.newCodeUniqueId = uniqueId

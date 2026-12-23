@@ -37,10 +37,10 @@ const buildCell = <T extends object>(config: {
   label: string
   icon: string
   description: () => string
-  createForm: (formRef: Ref<FormInst | undefined>) => ComputedRef<FormOption<T>>
+  createForm: () => ComputedRef<FormOption<T>>
 }): NpCellGroupOption => {
   const formRef = ref<FormInst>()
-  const formOption = config.createForm(formRef)
+  const formOption = config.createForm()
 
   return {
     label: () => <span>{config.label}</span>,
@@ -85,7 +85,7 @@ const options: NpCellGroupOption[] = [
       const verified = userStore.user.email_verified ? t('verified') : t('unverified')
       return t('emailStatus', { email, verified })
     },
-    createForm: (formRef) => useEmail(currentEmail, formRef, refreshUser).emailOption,
+    createForm: () => useEmail(currentEmail, refreshUser).emailOption,
   }),
   buildCell({
     mode: 'phone',
@@ -96,7 +96,7 @@ const options: NpCellGroupOption[] = [
       const verified = userStore.user.phone_number_verified ? t('verified') : t('unverified')
       return t('phoneStatus', { phone, verified })
     },
-    createForm: (formRef) => usePhone(currentPhone, formRef, refreshUser).phoneOption,
+    createForm: () => usePhone(currentPhone, refreshUser).phoneOption,
   }),
   buildCell({
     mode: 'password',

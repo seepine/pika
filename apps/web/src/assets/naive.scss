@@ -93,8 +93,17 @@ html[theme-mode='dark'] .n-base-selection {
     cursor: default !important;
   }
 }
-.n-radio:not(.n-radio--disabled) {
+
+.n-radio:not(.n-radio--disabled),
+.n-checkbox:not(.n-checkbox--disabled),
+.n-switch:not(.n-switch--disabled):not(.n-switch--loading) .n-switch__rail {
   cursor: default;
+}
+.n-slider:not(.n-slider--disabled) {
+  cursor: default;
+  .n-slider-handle-wrapper {
+    cursor: default;
+  }
 }
 
 // 优化字号

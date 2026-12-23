@@ -80,6 +80,13 @@ const value = computed({
       padding: 4px 16px;
     }
 
+    // 解决 naive-ui 默认只过渡 transform，tab 宽度不等时滑块会撑出边界
+    .n-tabs-rail:not(.transition-disabled) .n-tabs-capsule {
+      transition:
+        transform 0.3s var(--n-bezier),
+        width 0.3s var(--n-bezier);
+    }
+
     // 组件仅作分段选择器，pane 只承载 tab 文案，故隐藏内容容器
     .n-tabs-pane-wrapper {
       display: none;

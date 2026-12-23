@@ -67,9 +67,6 @@ const styleVars = computed(() => {
         @apply min-w-20;
         flex: 1;
       }
-      .np-cell__right {
-        padding-top: 2px;
-      }
     }
     .np-cell__footer {
       padding-bottom: 0;

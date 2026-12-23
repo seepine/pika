@@ -26,7 +26,7 @@
     {
       "label": "server-dev",
       "type": "shell",
-      "command": "bun --cwd=apps/server run dev:inspect",
+      "command": "bun --cwd=apps/server run --inspect=\"/${workspaceFolderBasename}\" --hot --no-clear-screen src/index.ts",
       "isBackground": true,
       "problemMatcher": {
         "pattern": {

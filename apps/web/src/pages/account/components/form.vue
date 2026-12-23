@@ -27,7 +27,7 @@ const handleCaptchaSuccess = (uniqueId: string) => {
 }
 
 defineExpose({
-  /** 校验指定字段，校验失败会抛出异常 */
+  /** 校验指定字段，未通过时返回 `success: false`，不抛异常 */
   validateFields: (fields: string | string[]) => formRef.value?.validateFields(fields),
   /** 弹出行为验证码，通过后触发 captchaSuccess 事件 */
   showCaptcha: () => captchaRef.value?.show(),

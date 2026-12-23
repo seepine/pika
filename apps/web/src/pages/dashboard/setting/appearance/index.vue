@@ -75,9 +75,9 @@ const renderSlider = (
   format: (value: number) => string,
   onChange: (value: number) => void,
 ) => (
-  <div class="flex flex-row items-center gap-2">
-    <NSlider class="w-36" value={value} {...props} onUpdateValue={onChange} />
-    <span class="w-10 text-right color-text-2 text-xs">{format(value)}</span>
+  <div class="flex min-h-[22.4px] flex-col md:flex-row md:items-center gap-2 md:gap-0">
+    <NSlider class="w-30 md:w-40" value={value} {...props} onUpdateValue={onChange} />
+    <span class="md:w-10 text-right color-text-2 text-xs">{format(value)}</span>
   </div>
 )
 

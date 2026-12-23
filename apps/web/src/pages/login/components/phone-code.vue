@@ -50,7 +50,10 @@ const handleCaptchaSuccess = (id: string) => {
 
 const handleSendCode = throttle(
   async () => {
-    await formRef.value?.validateFields(['phone'])
+    const result = await formRef.value?.validateFields(['phone'])
+    if (!result?.success) {
+      return
+    }
     captchaRef.value?.show()
   },
   500,

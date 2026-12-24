@@ -5,7 +5,6 @@
   "private": true,
   "scripts": {
     "dev": "bun run --hot src/index.ts",
-    "dev:inspect": "bun run --inspect=/elysia --hot --no-clear-screen src/index.ts",
     "build": "pika-build",
     "check": "run-s check:*",
     "check:type": "tsc --noEmit",

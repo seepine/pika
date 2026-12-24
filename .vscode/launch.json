@@ -14,7 +14,7 @@
       "type": "bun",
       "request": "attach",
       "name": "Run",
-      "url": "ws://localhost:6499/elysia",
+      "url": "ws://localhost:6499/${workspaceFolderBasename}",
       "preLaunchTask": "dev-all",
       "postDebugTask": "bun-dev-stop"
     },

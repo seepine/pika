@@ -1,10 +1,8 @@
 import { z } from 'zod'
 import { zodBoolean, zodDayjs } from '@/common/zod'
-import { i18n } from '@/common/plugins/i18n'
+import { translate, type Locale } from '@/common/plugins/i18n'
 import { deviceTypes, loginTypes, type UserLoginLog } from '@/system/schemas/user-login-log'
 import { UserLoginLogRepository } from '@/system/repositories/user-login-log'
-
-type Locale = Parameters<typeof i18n.translate>[0]
 
 const loginLogItemSchema = z.object({
   id: z.string(),
@@ -43,7 +41,7 @@ export abstract class AdminLoginLogService {
       userAgent: row.userAgent,
       loginType: row.loginType,
       success: row.success,
-      failReason: row.failReason ? i18n.translate(locale, row.failReason) : undefined,
+      failReason: row.failReason ? translate(locale, row.failReason) : undefined,
       createAt: row.createAt,
     }
   }

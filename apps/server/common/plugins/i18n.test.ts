@@ -3,7 +3,7 @@ import { errorPlugin, HttpError } from '@pika/elysia-plugins'
 import { describe, expect, test } from 'bun:test'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
-import { i18n, i18nPlugin, t, translateMessage } from '@/common/plugins/i18n'
+import { i18nPlugin, t, translate, translateMessage } from '@/common/plugins/i18n'
 
 const errorPluginOpts = {
   translateMessage,
@@ -142,7 +142,7 @@ const concurrentApp = new Elysia()
     errorPlugin({
       translateMessage,
       validationFallbackCode: 'COMMON.VALIDATION_ERROR',
-      validationFallbackMessage: i18n.translate('zh', 'COMMON.VALIDATION_ERROR'),
+      validationFallbackMessage: translate('zh', 'COMMON.VALIDATION_ERROR'),
     }),
   )
   .get('/error/:type', ({ params }) => {

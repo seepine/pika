@@ -1,5 +1,5 @@
 import { type JwtPayload, type JwtPluginOpts, jwtAuthPlugin, jwtPlugin } from '@pika/elysia-plugins'
-import { UserRepository } from '@/system/repositories/user'
+import { UserApi } from '@/system/apis/user'
 import { t } from './i18n'
 import { config } from '@/common/config'
 
@@ -29,7 +29,7 @@ type AuthPathOpts = Partial<Pick<JwtPluginOpts, 'basePath' | 'includePaths' | 'e
  * 每次请求实时查询用户表，保证邮箱变更后权限立即失效。
  */
 export const getRoles = async (user: JwtPayload): Promise<string[]> => {
-  const email = (await UserRepository.findById(user.sub))?.email
+  const email = (await UserApi.findById({ id: user.sub }))?.email
   const adminEmail = process.env['ADMIN_EMAIL']?.trim().toLowerCase()
 
   if (email && email.toLowerCase() === adminEmail) {

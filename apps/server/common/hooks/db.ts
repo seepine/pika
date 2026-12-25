@@ -1,9 +1,9 @@
-import { cache } from '@/common/cache'
-import { HookOrder, onShutdown, onStartBefore } from '@pika/elysia-hook'
-import { log } from '@/common/log'
-import { closeDb, runMigrate } from '@/common/db'
-import { UserRepository } from '@/system/repositories/user'
 import { join } from 'node:path'
+import { HookOrder, onShutdown, onStartBefore } from '@pika/elysia-hook'
+import { cache } from '@/common/cache'
+import { closeDb, runMigrate } from '@/common/db'
+import { log } from '@/common/log'
+import { UserApi } from '@/system/apis/user'
 
 onStartBefore(
   async () => {
@@ -11,15 +11,11 @@ onStartBefore(
       const isTest = Bun.env.NODE_ENV === 'test'
       log.info('[hook/db] start to run database migration...')
       try {
+        // 测试环境按 import.meta.dir 定位 drizzle，保证任意工作目录执行 bun test 都能找到迁移
         await runMigrate(
-          isTest
-            ? {
-                // 若是测试环境，通过 dir 计算 drizzle 位置，解决不管使用vscode的调试按钮，还是任意位置执行 bun test，都能成功找到 db drizzle
-                migrationsFolder: join(import.meta.dir, '../../drizzle'),
-              }
-            : undefined,
+          isTest ? { migrationsFolder: join(import.meta.dir, '../../drizzle') } : undefined,
         )
-        await UserRepository.findById('0')
+        await UserApi.findById({ id: '0' })
       } catch (e: any) {
         log.error(
           { error: 'message' in e ? e.message : String(e) },

@@ -12,9 +12,8 @@ import { systemLocales } from '@/system/locales'
 //
 // 插件与数据分离：插件在 `@pika/elysia-plugins` 的 createElysiaI18n，
 // 数据由各模块的 `locales/` 目录提供，新模块只需在此处追加即可。
-//
 // 业务代码统一从此处导入 `t`，使用 `${Module}.${Key}` 形式调用。
-export const i18n = createElysiaI18n({
+const i18n = createElysiaI18n({
   defaultLocale: 'zh',
   messages: {
     COMMON: commonLocales,
@@ -23,4 +22,6 @@ export const i18n = createElysiaI18n({
   },
 })
 
-export const { i18nPlugin, t, translateMessage } = i18n
+export const { i18nPlugin, t, translate, translateMessage } = i18n
+
+export type Locale = Parameters<typeof i18n.translate>[0]

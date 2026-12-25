@@ -89,7 +89,7 @@ import { Elysia } from 'elysia'
 
 // 内部绝对导入：@/common/* 指向基础设施，@/* 指向 src/ 下的业务模块
 import { log } from '@/common/log'
-import { AuthService } from '@/system/services/auth'
+import { UserApi } from '@/system/apis/user'
 
 // 类型导入必须使用 `import type`
 import type { JwtPayload } from '@/common/plugins/auth'

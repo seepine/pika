@@ -71,6 +71,38 @@ describe('ConfigService.get 缓存', () => {
     await ConfigService.get()
     expect(calls()).toBe(2)
   })
+
+  test('进行中的读库结果不会在清除缓存后回写旧值', async () => {
+    const staleStarted = Promise.withResolvers<void>()
+    const staleGate = Promise.withResolvers<void>()
+    const freshConfig: AppConfig = {
+      ...fakeConfig,
+      auth: { ...fakeConfig.auth, regEnabled: false },
+    }
+    let calls = 0
+
+    spyOn(ConfigRepository, 'get').mockImplementation(async () => {
+      calls += 1
+      if (calls === 1) {
+        staleStarted.resolve()
+        await staleGate.promise
+        return fakeConfig
+      }
+      return freshConfig
+    })
+
+    // 首次读取缓存未命中，进入 loader 读库并被挂起
+    const pending = ConfigService.get()
+    await staleStarted.promise
+    // 清除缓存需等 loader 写完旧值后再删除，避免旧值回写
+    const cleared = ConfigService.clearCache()
+    staleGate.resolve()
+
+    expect(await pending).toEqual(fakeConfig)
+    await cleared
+    expect(await ConfigService.get()).toEqual(freshConfig)
+    expect(calls).toBe(2)
+  })
 })
 
 describe('ConfigService.update 校验与写入', () => {
@@ -79,6 +111,21 @@ describe('ConfigService.update 校验与写入', () => {
     await runMigrate({ migrationsFolder: join(import.meta.dir, '../../../../drizzle') })
     await snowflake.init()
     await ConfigRepository.ensureInitialized()
+  })
+
+  test('清除缓存失败时不落库', async () => {
+    const before = await ConfigRepository.findFirst()
+    spyOn(cache, 'del').mockImplementation(async () => {
+      throw new Error('cache del failed')
+    })
+
+    await expect(ConfigService.update({ file: { maxSize: 2048 } })).rejects.toThrow(
+      'cache del failed',
+    )
+
+    // 缓存清理失败时不得留下已写入的新配置
+    const after = await ConfigRepository.findFirst()
+    expect(after).toEqual(before)
   })
 
   test('并发重置后，基于锁外旧快照通过校验的 patch 不得落库', async () => {

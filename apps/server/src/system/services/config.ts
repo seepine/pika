@@ -6,6 +6,8 @@ import { HttpError } from '@pika/elysia-plugins'
 
 /** 配置缓存键 */
 const CACHE_KEY = 'system:config'
+/** 配置锁键，读写路径共用，避免并发回写旧值 */
+const LOCK_KEY = 'system:config:lock'
 /** 配置缓存有效期 */
 const CACHE_TTL = '300s'
 
@@ -101,26 +103,39 @@ export abstract class ConfigService {
 
   static ResetRespSchema = configRespSchema
 
-  /** 清除配置缓存（写入配置后调用） */
-  static clearCache = () => cache.del(CACHE_KEY)
+  /** 清除配置缓存 */
+  static clearCache = () => cache.lock(LOCK_KEY, () => cache.del(CACHE_KEY))
 
   static get = async (): Promise<z.infer<typeof ConfigService.GetRespSchema>> => {
-    const data = await cache.getOrSet(CACHE_KEY, () => ConfigRepository.get(), CACHE_TTL)
+    const cached = await cache.get(CACHE_KEY)
+    if (cached !== undefined) {
+      return ConfigService.GetRespSchema.parse(cached)
+    }
+    const data = await cache.lock(LOCK_KEY, async () => {
+      const existing = await cache.get(CACHE_KEY)
+      if (existing !== undefined) {
+        return existing
+      }
+      const fresh = await ConfigRepository.get()
+      await cache.set(CACHE_KEY, fresh, CACHE_TTL)
+      return fresh
+    })
     return ConfigService.GetRespSchema.parse(data)
   }
 
   /**
-   * 读取 → 合并 → 校验 → 写入在同一把锁内完成，
+   * 读取 → 合并 → 校验 → 清除缓存 → 写入在同一把锁内完成，
    * 避免并发 PATCH / reset 互相覆盖，或落库一份连读取都无法通过校验的配置。
    */
   private static patch = async (data: Partial<AppConfig>) => {
-    await cache.lock('system:config:update', async () => {
+    await cache.lock(LOCK_KEY, async () => {
       const merged = mergeConfig(await ConfigRepository.get(), data)
       const parsed = ConfigService.UpdateRespSchema.safeParse(merged)
       if (!parsed.success) {
         const issue = parsed.error.issues[0]!
         throw new HttpError(issue.message, 422, issue.path.join('.'))
       }
+      await cache.del(CACHE_KEY)
       await ConfigRepository.updateById(merged.id, merged)
     })
   }
@@ -132,7 +147,6 @@ export abstract class ConfigService {
       throw new HttpError(t('SYSTEM.CONFIG_UPDATE_REQUIRED'), 400)
     }
     await ConfigService.patch(body as Partial<AppConfig>)
-    await ConfigService.clearCache()
     return ConfigService.get()
   }
 
@@ -151,7 +165,6 @@ export abstract class ConfigService {
         ossEnabled: false,
       },
     })
-    await ConfigService.clearCache()
     return ConfigService.get()
   }
 }

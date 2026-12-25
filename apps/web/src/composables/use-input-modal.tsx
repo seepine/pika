@@ -1,4 +1,5 @@
 import { NButton, NInput, useModal } from 'naive-ui'
+import type { ModalReactive } from 'naive-ui'
 import type { VNodeChild } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { LocaleMessages } from '@/utils/i18n'
@@ -29,12 +30,16 @@ type Opts = {
    * - `false`：保留弹窗（例如校验失败）
    */
   onConfirm: (value: string) => boolean | Promise<boolean>
+  /**
+   * 触发取消行为时触发，例如取消按钮或点击遮罩等，返回 false 或抛错可阻止关闭
+   * - Esc 和遮罩关闭弹窗仅在输入为空时有效
+   */ onCancel?: (value: string) => void | boolean | Promise<void | boolean>
+  /** 弹窗关闭时触发 */
+  onClose?: () => void
 }
 
 /**
  * 带输入框的确认弹窗
- * - 与 useConfirmModal 风格一致
- * - 内部使用 NModal + NInput，避免每次使用方自己写模板
  */
 export const useInputModal = () => {
   const modal = useModal()
@@ -43,14 +48,80 @@ export const useInputModal = () => {
     messages,
   })
 
+  /** 当前组件创建的弹窗实例，卸载时只销毁自己的 */
+  const instances = new Set<ModalReactive>()
+
   onUnmounted(() => {
-    modal.destroyAll()
+    const list = [...instances]
+    instances.clear()
+    list.forEach((inst) => inst.destroy())
   })
 
   const show = (opts: Opts) => {
     const inputValue = ref(opts.defaultValue ?? '')
+    const composing = ref(false)
+    const cancelling = ref(false)
+    const busy = computed(() => cancelling.value || inst.loading)
+
+    /** 返回 false 或抛错则拦截关闭 */
+    const requestCancel = async (): Promise<boolean> => {
+      if (!instances.has(inst) || busy.value) {
+        return false
+      }
+      cancelling.value = true
+      try {
+        const res = await opts.onCancel?.(inputValue.value.trim())
+        return res !== false
+      } catch {
+        return false
+      } finally {
+        cancelling.value = false
+      }
+    }
+
+    /** Esc / 遮罩 / 取消按钮：onCancel 允许后主动关闭 */
+    const cancelAndDestroy = async (): Promise<void> => {
+      if (await requestCancel()) {
+        inst.destroy()
+      }
+    }
+
+    const handlePassiveCancel = () => {
+      if (composing.value) {
+        return
+      }
+      if (!inputValue.value.trim()) {
+        return cancelAndDestroy()
+      }
+    }
+
+    const handleConfirm = async () => {
+      if (!instances.has(inst) || busy.value) {
+        return
+      }
+      inst.loading = true
+      try {
+        const ok = await opts.onConfirm(inputValue.value.trim())
+        if (ok) {
+          inst.destroy()
+          return
+        }
+      } catch {
+        // 失败时保持弹窗打开，由调用方提示错误
+      }
+      inst.loading = false
+    }
+
     const renderContent = () => (
-      <div class="flex flex-col gap-3">
+      <div
+        class="flex flex-col gap-2"
+        onCompositionstart={() => {
+          composing.value = true
+        }}
+        onCompositionend={() => {
+          composing.value = false
+        }}
+      >
         {opts.content && (
           <div class="color-text-2 text-size-xs">
             {typeof opts.content === 'string' ? opts.content : opts.content()}
@@ -58,6 +129,7 @@ export const useInputModal = () => {
         )}
         <NInput
           value={inputValue.value}
+          disabled={busy.value}
           placeholder={opts.placeholder}
           maxlength={opts.maxlength ?? 100}
           showCount
@@ -66,25 +138,19 @@ export const useInputModal = () => {
           }}
         />
         <div class="flex flex-row justify-end gap-2">
-          <NButton quaternary onClick={() => inst.destroy()}>
+          <NButton
+            quaternary
+            loading={cancelling.value}
+            disabled={inst.loading}
+            onClick={cancelAndDestroy}
+          >
             {opts.cancelText || t('cancel')}
           </NButton>
           <NButton
             type="primary"
             loading={inst.loading}
-            onClick={async () => {
-              inst.loading = true
-              try {
-                const ok = await opts.onConfirm(inputValue.value.trim())
-                if (ok) {
-                  inst.destroy()
-                } else {
-                  inst.loading = false
-                }
-              } catch {
-                inst.loading = false
-              }
-            }}
+            disabled={cancelling.value}
+            onClick={handleConfirm}
           >
             {opts.confirmText || t('confirm')}
           </NButton>
@@ -100,7 +166,20 @@ export const useInputModal = () => {
       class: 'w-[94vw] xs:w-[420px]',
       bordered: false,
       content: renderContent,
+      closeOnEsc: false,
+      maskClosable: false,
+      onEsc: handlePassiveCancel,
+      onMaskClick: handlePassiveCancel,
+      onClose: requestCancel,
+      onBeforeLeave: () => {
+        // 卸载时已清空实例，跳过 onClose
+        if (!instances.delete(inst)) {
+          return
+        }
+        opts.onClose?.()
+      },
     })
+    instances.add(inst)
   }
 
   return {

@@ -2,28 +2,53 @@
   "version": "0.2.0",
   "compounds": [
     {
-      // 运行并启动 chrome + vite dev
+      "name": "Run",
+      "configurations": ["Run Server", "Run web"],
+      "stopAll": true
+    },
+    {
       "name": "Run with Chrome",
-      "configurations": ["Run", "Launch chrome"],
+      "configurations": ["Run Server", "Run web", "Launch chrome"],
+      "stopAll": true
+    },
+    {
+      "name": "Stop",
+      "configurations": ["Stop all"],
       "stopAll": true
     }
   ],
   "configurations": [
     {
-      // 运行, 启动前后端并连接 bun server 调试
-      "type": "bun",
-      "request": "attach",
-      "name": "Run",
-      "url": "ws://localhost:6499/${workspaceFolderBasename}",
-      "preLaunchTask": "dev-all",
-      "postDebugTask": "bun-dev-stop"
-    },
-    {
-      // 停止 dev 进程
+      // 运行, 由扩展启动 bun server 并自行分配 inspector 端口，避免与其它项目端口冲突
       "type": "bun",
       "request": "launch",
-      "name": "Stop",
-      "preLaunchTask": "bun-dev-stop",
+      "name": "Run Server",
+      "presentation": { "hidden": true },
+      "program": "${workspaceFolder}/apps/server/src/index.ts",
+      "cwd": "${workspaceFolder}/apps/server",
+      // 关闭扩展的 watchMode，避免重启进程时复用同一 inspector socket 报 EADDRINUSE
+      // 改由 bun 自身的 --hot 做热重载
+      "watchMode": false,
+      "runtimeArgs": ["--hot", "--no-clear-screen"]
+    },
+    {
+      // 启动 vite dev，输出到调试控制台而不是集成终端
+      "type": "bun",
+      "request": "launch",
+      "name": "Run web",
+      "presentation": { "hidden": true },
+      "program": "${workspaceFolder}/apps/web/node_modules/vite/bin/vite.js",
+      "cwd": "${workspaceFolder}/apps/web",
+      "watchMode": false,
+      // 清掉 VSCode 注入的 VSCODE_CWD，否则 unocss 会跳过本地 @iconify/json 改走网络加载图标
+      "env": { "VSCODE_CWD": "" }
+    },
+    {
+      "type": "bun",
+      "request": "launch",
+      "name": "Stop all",
+      "presentation": { "hidden": true },
+      "preLaunchTask": "task-stop",
       "program": ""
     },
     {

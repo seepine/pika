@@ -1,14 +1,15 @@
 import type { AvatarProps } from 'naive-ui'
 
 export interface WAvatarProps {
-  /** 图片地址。绝对 URL 直接使用，相对路径拼接 baseUrl */
+  /** 图片地址。绝对地址（http/https、协议相对、data、blob）直接使用，相对路径拼接 baseUrl */
   src?: string
   size?: AvatarProps['size']
   fontSize?: number
   round?: boolean
-  /** 未传时根据 text/url 哈希派生稳定颜色 */
-  color?: string
   lazy?: boolean
+  /** 未传时按 text 哈希派生稳定颜色；无可用文案时回退为 WAvatarFallbackColor */
+  color?: string
+  /** 展示文案 */
   text?: string
   textMaxChars?: number
   textCase?: 'upper' | 'lower' | 'default'

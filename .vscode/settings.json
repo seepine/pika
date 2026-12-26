@@ -17,7 +17,6 @@
   "css.customData": [".vscode/css-directives.json"],
   "vite.autoStart": false,
   "unocss.autocomplete.matchType": "fuzzy",
-  "unocss.autocomplete.strict": true,
-  "unocss.root": "apps/web",
-  "unocss.include": "apps/web"
+  "unocss.autocomplete.strict": false,
+  "unocss.root": "apps/web"
 }

@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { hostname } from 'node:os'
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import dayjs from 'dayjs'
+import { dayjs } from '@/common/dayjs'
 import {
   acquireDirLock,
   DEFAULT_HEARTBEAT_TIMEOUT,

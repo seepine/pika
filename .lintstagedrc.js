@@ -3,6 +3,7 @@ export default {
   'apps/server/**/*.{ts,tsx}': [() => 'bun --filter=server check'],
   'apps/web/**/*.{ts,tsx,vue,json}': [() => 'bun --filter=web check'],
   'packages/bun-plugins/**/*.{ts,tsx,json}': [() => 'bun --filter=@pika/bun-plugins check'],
+  'packages/dayjs/**/*.{ts,tsx,json}': [() => 'bun --filter=@pika/dayjs check'],
   'packages/elysia-common/**/*.{ts,tsx,json}': [() => 'bun --filter=@pika/elysia-common check'],
   'packages/elysia-hook/**/*.{ts,tsx,json}': [() => 'bun --filter=@pika/elysia-hook check'],
   'packages/elysia-openapi/**/*.{ts,tsx,json}': [() => 'bun --filter=@pika/elysia-openapi check'],

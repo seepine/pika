@@ -18,11 +18,11 @@
   },
   "dependencies": {
     "@lottiefiles/dotlottie-vue": "^0.11.26",
+    "@pika/dayjs": "workspace:*",
     "@pika/shared": "workspace:*",
     "@pika/wrap-naive-ui": "workspace:*",
     "@vueuse/core": "^14.4.0",
     "alova": "^3.5.5",
-    "dayjs": "^1.11.23",
     "es-toolkit": "^1.52.0",
     "go-captcha-vue": "^2.0.7",
     "pinia": "^4.0.3",

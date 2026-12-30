@@ -1,4 +1,4 @@
-import dayjs from 'dayjs'
+import { dayjs } from '@/common/dayjs'
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, unlinkSync } from 'node:fs'
 import { link, readFile, rename, unlink, writeFile } from 'node:fs/promises'

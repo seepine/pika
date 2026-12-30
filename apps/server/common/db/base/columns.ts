@@ -1,17 +1,9 @@
 import { snowflake } from '@/common/snowflake'
-import type { Dayjs } from 'dayjs'
-import dayjs from 'dayjs'
+import { dayjs } from '@/common/dayjs'
+import type { Dayjs } from '@pika/dayjs'
 import { sql } from 'drizzle-orm'
 import { customType } from 'drizzle-orm/pg-core'
 import type { PgColumnsBuilders } from 'drizzle-orm/pg-core/columns/all'
-
-const getCurrentDayjs = () => {
-  if (!globalThis.ctx) {
-    return dayjs
-  }
-  const safe = globalThis.ctx.safeGet('dayjs')
-  return safe.success ? safe.data : dayjs
-}
 
 const getCurrentUserId = () => {
   const defaultVal = sql<null>`NULL`
@@ -40,7 +32,7 @@ export const dayjsType = customType<{
     return value.toISOString()
   },
   fromDriver(value: string): Dayjs {
-    return getCurrentDayjs()(value)
+    return dayjs(value)
   },
 })
 
@@ -65,12 +57,12 @@ export const baseColumns = (t: PgColumnsBuilders) => ({
     .notNull()
     .$defaultFn(() => snowflake.nextId()),
   createAt: dayjsType()
-    .$defaultFn(() => getCurrentDayjs()())
+    .$defaultFn(() => dayjs())
     .notNull(),
   createId: t.varchar().$defaultFn(() => getCurrentUserId()),
   updateAt: dayjsType()
-    .$defaultFn(() => getCurrentDayjs()())
-    .$onUpdateFn(() => getCurrentDayjs()())
+    .$defaultFn(() => dayjs())
+    .$onUpdateFn(() => dayjs())
     .notNull(),
   updateId: t
     .varchar()

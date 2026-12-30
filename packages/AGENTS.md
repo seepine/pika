@@ -4,6 +4,7 @@
 
 ```ini
 packages/
+  dayjs/            # 前后端统一 dayjs 时区封装，见 ./dayjs/AGENTS.md
   shared/           # 前后端共享模块，见 ./shared/AGENTS.md
   bun-plugins/      # 构建时 Bun bundler plugin 集合与构建 CLI，见 ./bun-plugins/AGENTS.md
   elysia-common/    # Elysia server 通用基础设施（日志/ID/邮件/文件），见 ./elysia-common/AGENTS.md

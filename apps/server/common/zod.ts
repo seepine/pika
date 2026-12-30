@@ -1,5 +1,6 @@
-import dayjs from 'dayjs'
+import { isDayjs } from '@pika/dayjs'
 import { z } from 'zod'
+import { dayjs } from '@/common/dayjs'
 import { t } from '@/common/plugins/i18n'
 
 /**
@@ -11,7 +12,7 @@ export const zodBoolean = () =>
 export const zodDayjs = () => {
   return z.preprocess(
     (val) => {
-      if (typeof val === 'object' && dayjs.isDayjs(val)) {
+      if (isDayjs(val)) {
         return val.toISOString()
       }
       // 2026-05-05T15:59:37.333Z

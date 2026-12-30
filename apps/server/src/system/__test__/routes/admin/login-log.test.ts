@@ -1,4 +1,4 @@
-import dayjs from 'dayjs'
+import { dayjs } from '@/common/dayjs'
 import { treaty } from '@elysia/eden'
 import { type Api, startApp } from '@/app'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'

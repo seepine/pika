@@ -1,5 +1,5 @@
-import dayjs from 'dayjs'
 import { z } from 'zod'
+import { dayjs } from '@/common/dayjs'
 import { zodDayjs } from '@/common/zod'
 
 /**

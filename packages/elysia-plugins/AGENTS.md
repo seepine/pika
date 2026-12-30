@@ -8,7 +8,7 @@
 
 ## 技术栈
 
-- **运行时依赖**：`elysia`（与 server app 版本对齐）、`dayjs`（peer）、`zod`、`@elysia/jwt`
+- **运行时依赖**：`elysia`（与 server app 版本对齐）、`@pika/dayjs`、`zod`、`@elysia/jwt`
 - Bun 平台 API（`Bun.file` 等）通过 `@types/bun` 提示
 
 ## 项目结构
@@ -47,7 +47,7 @@ bun --filter=@pika/elysia-plugins run lint
 
 - **单一职责**：每个 plugin 只解决一类运行时问题。
 - **配置驱动**：可复用行为通过 opts 暴露，app 专属配置（如 basePath、port）作为入参。
-- **依赖收敛**：运行时依赖限定为宿主 app 提供的 `peerDependencies`（`elysia`、`dayjs`）与无法外置的依赖（`zod`、`@elysia/jwt`）。`dayjs` 必须走 peer。
+- **依赖收敛**：运行时依赖限定为宿主 app 提供的 `peerDependencies`（`elysia`）与无法外置的依赖（`zod`、`@elysia/jwt`、`@pika/dayjs`）。
 - 不得依赖任何 `apps/*` 内部模块。
 - 包内共用工具只通过相对路径内部引用，不对外导出。
 

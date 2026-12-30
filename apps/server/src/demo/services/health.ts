@@ -1,5 +1,5 @@
-import dayjs from 'dayjs'
 import { z } from 'zod'
+import { dayjs } from '@/common/dayjs'
 import { snowflake } from '@/common/snowflake'
 import { zodDayjs } from '@/common/zod'
 import { translate, type Locale } from '@/common/plugins/i18n'

@@ -12,8 +12,6 @@ import { NIcon, NTooltip } from 'naive-ui'
 import { useI18n } from 'vue-i18n'
 import { i18nTitle } from '@/utils/i18n-title'
 import { formatTime } from '@/utils/date'
-import { formatTimeAgo } from '@vueuse/core'
-import dayjs from 'dayjs'
 
 type LoginLogItem = Awaited<ReturnType<typeof Apis.adminLoginLog.list>>['items'][number]
 

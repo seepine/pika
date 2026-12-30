@@ -1,12 +1,12 @@
 import { createTimezonePlugin } from '@pika/elysia-plugins'
-import type dayjs from 'dayjs'
+import type { Dayjs, DayjsInput } from '@pika/dayjs'
 
 /**
  * 扩展 `GlobalContext` 接口，添加 `dayjs` 字段
  */
 declare module '@pika/elysia-plugins' {
   interface GlobalContext {
-    dayjs: (date?: dayjs.ConfigType, format?: string) => dayjs.Dayjs
+    dayjs: (date?: DayjsInput, format?: string) => Dayjs
   }
 }
 
@@ -20,4 +20,4 @@ export const timezonePlugin = createTimezonePlugin()
   })
   .as('plugin')
 
-export { dayjsTz, defaultTimeZone } from '@pika/elysia-plugins'
+export { defaultTimeZone } from '@pika/dayjs'

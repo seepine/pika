@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import dayjs from 'dayjs'
+import { dayjs } from '@/common/dayjs'
 import { TestTimeApi } from '@/demo/apis/test-time'
 
 describe('TestTimeApi', () => {

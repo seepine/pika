@@ -1,5 +1,5 @@
-import dayjs from 'dayjs'
 import { z } from 'zod'
+import { dayjs } from '@/common/dayjs'
 import { UserRepository } from '@/system/repositories/user'
 import { UserLoginLogRepository } from '@/system/repositories/user-login-log'
 import { loginFailReasons } from '@/system/schemas/user-login-log'

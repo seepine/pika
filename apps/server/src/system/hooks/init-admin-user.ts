@@ -1,4 +1,4 @@
-import dayjs from 'dayjs'
+import { dayjs } from '@/common/dayjs'
 import { onStartBefore } from '@pika/elysia-hook'
 import { log } from '@/common/log'
 import { hashPassword } from '@/common/utils/crypto'

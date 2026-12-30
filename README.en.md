@@ -75,7 +75,7 @@ Built on Bun + TypeScript.
 - **Logging**: pino + pino-pretty
 - **Cache**: @seepine/cache
 - **ID generation**: simple-flakeid
-- **Dates**: dayjs
+- **Dates**: @pika/dayjs
 - **Email**: nodemailer
 
 ### Web
@@ -87,7 +87,7 @@ Built on Bun + TypeScript.
 - **State management**: Pinia 4
 - **Routing**: Vue Router 5
 - **HTTP client**: Alova
-- **Other dependencies**: dayjs, es-toolkit
+- **Other dependencies**: @pika/dayjs, es-toolkit
 
 ## Project structure
 
@@ -99,6 +99,7 @@ apps
   server/           # Server app, Elysia + Drizzle + PostgreSQL
   web/              # Web app, Vite + Vue3 + Naive-UI + UnoCSS
 packages
+  dayjs/            # Unified dayjs timezone wrapper for server and web (@pika/dayjs)
   shared/           # Shared modules for server and web (@pika/shared)
   bun-plugins/      # Build-time Bun bundler plugins and build CLI (@pika/bun-plugins)
   elysia-common/    # Common Elysia server infrastructure: logging/ID/email/files (@pika/elysia-common)

@@ -1,4 +1,4 @@
-import dayjs from 'dayjs'
+import { dayjs } from '@/common/dayjs'
 import { and, desc, eq } from 'drizzle-orm'
 import { treaty } from '@elysia/eden'
 import { type Api, startApp } from '@/app'

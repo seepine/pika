@@ -102,7 +102,7 @@ describe('口令哈希', () => {
   })
 
   test('哈希串格式非法时抛错', async () => {
-    expect(verifyPassword('pass1234', 'not-a-password-hash')).rejects.toThrow()
+    await expect(verifyPassword('pass1234', 'not-a-password-hash')).rejects.toThrow()
   })
 })
 

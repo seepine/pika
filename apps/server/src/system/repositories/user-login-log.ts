@@ -1,4 +1,4 @@
-import { eq, and, desc, or, sql } from 'drizzle-orm'
+import { eq, and, desc, gte, or } from 'drizzle-orm'
 import {
   userLoginLog,
   truncateUserAgent,
@@ -9,7 +9,7 @@ import {
 import { useDb } from '@/common/db'
 import { count } from '@/common/db/core/count'
 import { ilikeEscape } from '@/common/db/core/like'
-import dayjs from 'dayjs'
+import { dayjs } from '@/common/dayjs'
 
 const isMobileDevice = (ua: string) => {
   const mobileRegex =
@@ -85,7 +85,7 @@ export abstract class UserLoginLogRepository {
     username: string,
     minutes: number = 10,
   ): Promise<number> {
-    const cutoff = dayjs().subtract(minutes, 'minute').toISOString()
+    const cutoff = dayjs().subtract(minutes, 'minute')
     const [row] = await useDb()
       .select(count())
       .from(userLoginLog)
@@ -94,7 +94,7 @@ export abstract class UserLoginLogRepository {
           eq(userLoginLog.ip, ip),
           eq(userLoginLog.username, username),
           eq(userLoginLog.success, false),
-          sql`${userLoginLog.createAt} >= ${cutoff}`,
+          gte(userLoginLog.createAt, cutoff),
         ),
       )
     return Number(row?.count ?? 0)

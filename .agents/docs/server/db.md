@@ -8,6 +8,11 @@
 - 主键使用 `varchar` 类型，日期使用 `dayjsType` 自定义类型
 - `drizzle.config.ts` 的 `schema` 使用 glob `./src/*/schemas`，新增模块自动覆盖
 
+## 时间字段
+
+- 日期字段统一用 `dayjsType()`
+- 写入与比较统一传 `Dayjs` 对象（来自 `@/common/dayjs` 的 `dayjs()`），禁止存格式化后的本地时间字符串
+
 ## Repository
 
 - 按模块在 `src/[moduleName]/repositories/` 中定义，如 `src/system/repositories/user.ts`
@@ -42,6 +47,26 @@ import { count } from '@/common/db/core/count'
 const [row] = await useDb().select(count()).from(user).where(where)
 const total = Number(row?.count ?? 0)
 ```
+
+## 时间查询与聚合
+
+按天、按月等聚合查询统一用 `dayjs()` 算出时间边界，再用 `gte` / `lte` 构建 drizzle 条件，不要手写 `sql` 拼接时间字符串：
+
+```ts
+import { and, gte, lte } from 'drizzle-orm'
+import { dayjs } from '@/common/dayjs'
+
+const startTime = dayjs().startOf('day')
+const endTime = dayjs().endOf('day')
+
+const [row] = await useDb()
+  .select(count())
+  .from(userLoginLog)
+  .where(and(gte(userLoginLog.createAt, startTime), lte(userLoginLog.createAt, endTime)))
+```
+
+- 天：`dayjs().startOf('day')` / `dayjs().endOf('day')`
+- 月：`dayjs().startOf('month')` / `dayjs().endOf('month')`
 
 ## 事务
 

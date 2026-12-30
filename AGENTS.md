@@ -10,6 +10,7 @@ apps
   server/           # 服务端项目, Elysia + Drizzle + PostgreSQL
   web/              # 网页端项目, Vite + Vue3 + Naive-UI + UnoCSS
 packages
+  dayjs/            # 前后端统一 dayjs 时区封装 (@pika/dayjs)
   shared/           # 前后端共享模块 (@pika/shared)
   bun-plugins/      # 构建时 Bun bundler plugin 集合与构建 CLI (@pika/bun-plugins)
   elysia-common/    # Elysia server 通用基础设施：日志/ID/邮件/文件 (@pika/elysia-common)

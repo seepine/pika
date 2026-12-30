@@ -16,17 +16,16 @@
   },
   "dependencies": {
     "@elysia/jwt": "^2.0.0-rc.0",
+    "@pika/dayjs": "workspace:*",
     "zod": "^4.4.3"
   },
   "devDependencies": {
     "@types/bun": "latest",
     "@types/node": "^24.12.0",
-    "dayjs": "^1.11.23",
     "elysia": "^2.0.0-rc.4",
     "exact-mirror": "^1.2.7"
   },
   "peerDependencies": {
-    "dayjs": "^1.11.0",
     "elysia": "^2.0.0-rc.0"
   }
 }

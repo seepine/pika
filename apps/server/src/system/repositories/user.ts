@@ -1,6 +1,6 @@
 import { and, desc, eq, or } from 'drizzle-orm'
 import { user, type User, type UserInsert } from '@/system/schemas/user'
-import dayjs from 'dayjs'
+import type { Dayjs } from '@pika/dayjs'
 import { useDb, withTransaction } from '@/common/db'
 import { count } from '@/common/db/core/count'
 import { ilikeEscape } from '@/common/db/core/like'
@@ -92,7 +92,7 @@ export abstract class UserRepository {
     await useDb().update(user).set(data).where(eq(user.id, id))
   }
 
-  static async save(data: Omit<UserInsert, 'id'> & { createAt: dayjs.Dayjs }) {
+  static async save(data: Omit<UserInsert, 'id'> & { createAt: Dayjs }) {
     const [row] = await useDb().insert(user).values(data).returning()
     return row!
   }

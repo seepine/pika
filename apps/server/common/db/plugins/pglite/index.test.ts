@@ -22,7 +22,7 @@ describe('createPGlite 与数据目录锁', () => {
       const db = await createPGlite(dataDir)
       expect(existsSync(lockPath)).toBe(true)
 
-      expect(createPGlite(dataDir)).rejects.toThrow('已被占用')
+      await expect(createPGlite(dataDir)).rejects.toThrow('已被占用')
 
       await db.close()
       expect(existsSync(lockPath)).toBe(false)

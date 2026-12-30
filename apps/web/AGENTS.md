@@ -10,7 +10,7 @@
 - **路由**: Vue Router 5（基于文件的自动路由）
 - **请求库**: Alova
 - **国际化**: Vue I18n + @intlify/unplugin-vue-i18n
-- **其他依赖**: dayjs、es-toolkit
+- **其他依赖**: @pika/dayjs、es-toolkit
 
 ## 项目结构
 
@@ -55,6 +55,7 @@ bun run build        # 构建
 - 自动导入已启用：`vue`、`pinia`、`vue-router` 的常用 API 无需手动 import。
 - 状态模块在 `src/stores/` 下，按功能拆分子目录。
 - `src/api/` 由 openapi-generator vite 插件自动生成，不手动修改。
+- 时间处理统一用 `@/utils/dayjs` 的 `dayjs()`。
 
 ## 国际化
 

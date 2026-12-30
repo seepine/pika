@@ -1,7 +1,6 @@
-import dayjs from 'dayjs'
-import type { Dayjs } from 'dayjs'
-import 'dayjs/locale/zh-cn'
+import type { Dayjs } from '@pika/dayjs'
 import { useI18n } from 'vue-i18n'
+import { dayjs } from '@/utils/dayjs'
 import type { LocaleMessages } from '@/utils/i18n'
 
 /** 时间入参，支持日期字符串、时间戳、Date、Dayjs */

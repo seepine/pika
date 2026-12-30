@@ -1,5 +1,5 @@
-import { and, eq, isNull, lt, or, sql } from 'drizzle-orm'
-import dayjs from 'dayjs'
+import { and, eq, gte, isNull, lt, or, sql } from 'drizzle-orm'
+import { dayjs } from '@/common/dayjs'
 import { useDb, withTransaction } from '@/common/db'
 import { count } from '@/common/db/core/count'
 import {
@@ -128,7 +128,7 @@ export abstract class UserMultiFactorRepository {
 
   /** 统计时间窗口内的验证失败次数，用于限制暴力尝试；重放已用过的验证码不计入 */
   static async countRecentFailures(userId: string, minutes: number): Promise<number> {
-    const cutoff = dayjs().subtract(minutes, 'minute').toISOString()
+    const cutoff = dayjs().subtract(minutes, 'minute')
     const [row] = await useDb()
       .select(count())
       .from(userMultiFactorLog)
@@ -137,7 +137,7 @@ export abstract class UserMultiFactorRepository {
           eq(userMultiFactorLog.userId, userId),
           eq(userMultiFactorLog.success, false),
           sql`${userMultiFactorLog.failReason} is distinct from ${loginFailReasons.multiFactorCodeUsed}`,
-          sql`${userMultiFactorLog.createAt} >= ${cutoff}`,
+          gte(userMultiFactorLog.createAt, cutoff),
         ),
       )
     return Number(row?.count ?? 0)

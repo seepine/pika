@@ -1,12 +1,7 @@
 import { describe, expect, test } from 'bun:test'
+import { dayjsTz, defaultTimeZone } from '@pika/dayjs'
 import { Elysia } from 'elysia'
-import {
-  createTimezonePlugin,
-  dayjsTz,
-  defaultTimeZone,
-  isTimeZone,
-  resolveTimeZone,
-} from '../src/timezone'
+import { createTimezonePlugin } from '../src/timezone'
 
 const createApp = (defaultTimeZone?: string) =>
   new Elysia()
@@ -16,91 +11,6 @@ const createApp = (defaultTimeZone?: string) =>
       time: dayjs('2024-01-01T00:00:00Z').format(),
       now: dayjs().format('YYYY-MM-DD'),
     }))
-
-describe('isTimeZone', () => {
-  test('合法时区返回 true', () => {
-    expect(isTimeZone('Asia/Shanghai')).toBe(true)
-    expect(isTimeZone(' America/New_York ')).toBe(true)
-  })
-
-  test('非法时区与空值返回 false', () => {
-    expect(isTimeZone('Mars/Base')).toBe(false)
-    expect(isTimeZone('')).toBe(false)
-    expect(isTimeZone(null)).toBe(false)
-    expect(isTimeZone(undefined)).toBe(false)
-  })
-})
-
-describe('resolveTimeZone', () => {
-  test('合法时区原样返回（去除空格）', () => {
-    expect(resolveTimeZone(' Asia/Shanghai ')).toBe('Asia/Shanghai')
-  })
-
-  test('非法或缺失时回退到指定时区', () => {
-    expect(resolveTimeZone('Mars/Base', 'Asia/Tokyo')).toBe('Asia/Tokyo')
-    expect(resolveTimeZone(undefined, 'Asia/Tokyo')).toBe('Asia/Tokyo')
-  })
-
-  test('未指定回退时区时使用服务器时区', () => {
-    expect(resolveTimeZone('Mars/Base')).toBe(defaultTimeZone)
-  })
-})
-
-describe('dayjsTz', () => {
-  test('按指定时区转换时间', () => {
-    expect(dayjsTz('2024-01-01T00:00:00Z', 'Asia/Shanghai').format()).toBe(
-      '2024-01-01T08:00:00+08:00',
-    )
-  })
-
-  test('支持 format 参数', () => {
-    expect(
-      dayjsTz('2024-01-01 08:00:00', 'Asia/Shanghai', 'YYYY-MM-DD HH:mm:ss').format(
-        'YYYY-MM-DD HH:mm:ss',
-      ),
-    ).toBe('2024-01-01 08:00:00')
-  })
-
-  test('不带偏移量的字符串按目标时区本地时间解析', () => {
-    expect(dayjsTz('2024-01-01 08:00:00', 'Asia/Shanghai').format()).toBe(
-      '2024-01-01T08:00:00+08:00',
-    )
-  })
-
-  test('带偏移量的字符串按确定时刻换算', () => {
-    expect(dayjsTz('2024-01-01T00:00:00+02:00', 'Asia/Shanghai').format()).toBe(
-      '2024-01-01T06:00:00+08:00',
-    )
-  })
-
-  test('数字字符串按时间戳处理', () => {
-    expect(dayjsTz('1704067200000', 'Asia/Shanghai').format()).toBe('2024-01-01T08:00:00+08:00')
-    expect(dayjsTz('1704067200', 'Asia/Shanghai').format()).toBe('2024-01-01T08:00:00+08:00')
-  })
-
-  test('11 / 12 位数字字符串按毫秒时间戳处理', () => {
-    expect(dayjsTz('17040672000', 'Asia/Shanghai').format('YYYY-MM-DD')).toBe('1970-07-17')
-    expect(dayjsTz('170406720000', 'Asia/Shanghai').format('YYYY-MM-DD')).toBe('1975-05-27')
-  })
-
-  test('传 format 时带偏移量的字符串仍按确定时刻换算', () => {
-    expect(
-      dayjsTz('2024-01-01T00:00:00Z', 'Asia/Shanghai', 'YYYY-MM-DD HH:mm:ss').format(
-        'YYYY-MM-DD HH:mm:ss',
-      ),
-    ).toBe('2024-01-01 08:00:00')
-  })
-
-  test('8 位日期串按日期解析而不是时间戳', () => {
-    expect(dayjsTz('20240101', 'Asia/Shanghai').format('YYYY-MM-DD')).toBe('2024-01-01')
-  })
-
-  test('非法时区回退到服务器时区', () => {
-    expect(dayjsTz('2024-01-01T00:00:00Z', 'Mars/Base').format()).toBe(
-      dayjsTz('2024-01-01T00:00:00Z').format(),
-    )
-  })
-})
 
 describe('createTimezonePlugin', () => {
   test('按 Time-Zone 请求头注入时区与 dayjs', async () => {

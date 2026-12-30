@@ -11,7 +11,7 @@
 - **日志**: pino + pino-pretty
 - **缓存**: @seepine/cache
 - **ID 生成**: simple-flakeid
-- **日期**: dayjs
+- **日期**: @pika/dayjs
 - **邮件**: nodemailer
 
 ## 项目结构
@@ -20,6 +20,7 @@
 common/             # 基础设施，与业务模块解耦
   cache.ts          # 缓存薄包装
   config.ts         # 配置（config-type.ts 提供类型）
+  dayjs.ts          # 时间入口（统一使用 dayjs()）
   db/               # 数据库连接与事务（index.ts 统一出口）
   email.ts          # 邮件
   files.ts          # 文件服务
